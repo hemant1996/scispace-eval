@@ -58,3 +58,29 @@ def test_table_of_contents_is_excluded_from_claims():
     doc = ingest("P01", REAL, "prompt text")
     toc = [s for s in doc.sentences if s.section_title.lower() == "table of contents"]
     assert toc == []
+
+
+def test_year_ignores_digits_inside_page_ranges():
+    """Ref [32]: 'vol. 17, pp. 2089-2125, Jan. 2025' must yield 2025, not 2089."""
+    raw = ('[32]X. Wang and C. F. Su, "Deep Learning for Cancer Detection.," '
+           "vol. 17, pp. 2089–2125, Jan. 2025, doi: 10.2147/cmar.s533522.")
+    assert parse_references(raw)[0].year == 2025
+
+
+def test_year_ignores_digits_inside_dois():
+    """Ref [35]: DOI 10.1016/S1470-2045(23)00298-X must not yield 2045."""
+    raw = ('[35]Lang et al., "AI-supported screen reading versus standard double reading," '
+           "The Lancet Oncology, 2023, doi: 10.1016/S1470-2045(23)00298-X.")
+    assert parse_references(raw)[0].year == 2023
+
+
+def test_year_prefers_month_year_over_stray_numerals():
+    raw = ('[9]A. Author, "A Paper With 2000 Patients," vol. 12, pp. 1990–2010, Aug. 2021.')
+    assert parse_references(raw)[0].year == 2021
+
+
+def test_real_report_years_are_all_plausible():
+    doc = ingest("P01", REAL, "prompt text")
+    bad = [(r.ref_id, r.year) for r in doc.references
+           if r.year and not (1990 <= r.year <= 2026)]
+    assert bad == []

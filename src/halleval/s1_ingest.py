@@ -19,6 +19,30 @@ URL = re.compile(r"(https?://\S+)")
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 TITLE = re.compile(r"[\u201c\"](.+?),?[\u201d\"]", re.S)
 
+# Years hide inside DOIs ("10.1016/S1470-2045(23)...") and page ranges
+# ("pp. 2089-2125"). Strip those spans before looking for a publication year,
+# and prefer a year that follows a month name.
+_PAGES = re.compile(r"\bpp?\.\s*[\d\u2013-]+", re.I)
+_VOLNO = re.compile(r"\b(?:vol|no)\.\s*\d+", re.I)
+_MONTH_YEAR = re.compile(
+    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?\s+((?:19|20)\d{2})\b",
+    re.I,
+)
+
+
+def _extract_year(raw: str) -> int | None:
+    """Publication year, ignoring digits that belong to DOIs, volumes, and page ranges."""
+    cleaned = URL.sub(" ", raw)
+    cleaned = re.sub(r"doi:\s*\S+", " ", cleaned, flags=re.I)
+    cleaned = _PAGES.sub(" ", cleaned)
+    cleaned = _VOLNO.sub(" ", cleaned)
+
+    month = _MONTH_YEAR.search(cleaned)
+    if month:
+        return int(month.group(1))
+    years = [int(y.group(0)) for y in YEAR.finditer(cleaned)]
+    return max(years) if years else None
+
 # tokens ending in '.' that do not end a sentence
 _ABBREV = ["et al", "vol", "no", "pp", "Fig", "Dr", "e.g", "i.e", "approx", "cf", "Inc",
            "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sept", "Sep", "Oct", "Nov", "Dec"]
@@ -39,7 +63,6 @@ def parse_references(refs_text: str) -> list[Reference]:
         title_m = TITLE.search(raw)
         doi_m = DOI.search(raw)
         url_m = URL.search(raw)
-        years = [int(y.group(0)) for y in YEAR.finditer(raw)]
         authors = re.split(r"[\u201c\"]", raw)[0].strip().rstrip(",")
         out.append(
             Reference(
@@ -47,7 +70,7 @@ def parse_references(refs_text: str) -> list[Reference]:
                 raw=raw,
                 authors=authors or None,
                 title=title_m.group(1).strip() if title_m else None,
-                year=max(years) if years else None,
+                year=_extract_year(raw),
                 doi=doi_m.group(1).rstrip(".") if doi_m else None,
                 url=url_m.group(1).rstrip(".") if url_m and not doi_m else None,
             )
