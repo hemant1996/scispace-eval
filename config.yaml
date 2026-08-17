@@ -1,5 +1,13 @@
+# Per-stage models. Extraction is high-volume and mechanical; judging is
+# low-volume and quality-critical, and judge error is the main risk to the
+# headline metric — so spend the capability budget there.
+models:
+  extract: gpt-5-mini      # S3: ~800 calls, structural decomposition
+  judge: gpt-5             # S5: entailment, needs the stronger reasoner
+  screen: gpt-5-mini       # S5a: cheap topical same-domain check
+
 judge:
-  temperature: 0.0
+  temperature: 0.0                  # ignored by models that reject it (gpt-5 family)
   self_consistency_samples: 3
   self_consistency_temperature: 0.3
   max_evidence_chars: 12000

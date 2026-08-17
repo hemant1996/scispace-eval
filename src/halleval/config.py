@@ -11,7 +11,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseModel):
-    model: str
+    model: str                 # default / fallback
+    model_extract: str
+    model_judge: str
+    model_screen: str
     temperature: float
     self_consistency_samples: int
     self_consistency_temperature: float
@@ -35,8 +38,14 @@ class Settings(BaseModel):
 def load_settings(path: pathlib.Path | None = None) -> Settings:
     load_dotenv(ROOT / ".env")
     cfg = yaml.safe_load((path or ROOT / "config.yaml").read_text())
+    models = cfg.get("models", {})
+    # EVAL_MODEL, when set, overrides every stage — useful for a single-model A/B.
+    override = os.environ.get("EVAL_MODEL")
     return Settings(
-        model=os.environ.get("EVAL_MODEL", "gpt-4.1"),
+        model=override or models.get("judge", "gpt-4.1"),
+        model_extract=override or models.get("extract", "gpt-4.1"),
+        model_judge=override or models.get("judge", "gpt-4.1"),
+        model_screen=override or models.get("screen", "gpt-4.1"),
         temperature=cfg["judge"]["temperature"],
         self_consistency_samples=cfg["judge"]["self_consistency_samples"],
         self_consistency_temperature=cfg["judge"]["self_consistency_temperature"],
