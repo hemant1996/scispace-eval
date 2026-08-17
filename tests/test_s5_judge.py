@@ -146,3 +146,19 @@ def test_screen_prompt_encodes_the_false_positive_guardrails():
 def test_screen_cases_are_documented_for_regression():
     assert sum(1 for e, _, _ in SCREEN_CASES if not e) == 2
     assert sum(1 for e, _, _ in SCREEN_CASES if e) == 3
+
+
+def test_judge_prompt_v2_fixes_the_diagnosed_failure_modes():
+    """Validation showed two specific errors; the prompt must address each by name.
+
+    gpt-5 was hyper-literal (demanding restatement, not entailment) and the quote gate
+    made UNSUPPORTED the cheap default. gpt-4.1 called CONTRADICTED on mere absence.
+    """
+    from halleval.s5_judge import JUDGE_PROMPT
+    p = JUDGE_PROMPT.lower()
+    assert "entailment, not word-matching" in p          # literalism
+    assert "non-invasive" in p                            # worked inference example
+    assert "symmetric on purpose" in p                    # quote-cost asymmetry
+    assert "closest relevant span" in p                   # UNSUPPORTED must also cite
+    assert "is not contradiction" in p                    # absence != contradiction
+    assert "partially_supported, not unsupported" in p    # synthesis handling

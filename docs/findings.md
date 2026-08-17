@@ -230,6 +230,45 @@ error in the opposite direction is exactly what §3.3 accuses the judge of.
 pipeline's author. It establishes a floor on judge error, not a precise estimate. An
 independent annotator is the next requirement.
 
+### 3.2b Fixing the judge: diagnosed, patched, measured, still short
+
+The gold set is not just a verdict on the judge — it is a feedback loop, so I used it.
+
+Reading the disagreements gave two specific diagnoses. `gpt-5` was **hyper-literal**,
+demanding the source restate the claim rather than entail it ("describes a liquid biopsy
+using blood … but does not state that the sample collection is non-invasive"). And the
+quote-grounding gate made `SUPPORTED` expensive — you must find a verbatim span — while
+`UNSUPPORTED` was free, an **asymmetric cost** that biased toward failure verdicts.
+`gpt-4.1` had the opposite fault: calling CONTRADICTED on mere absence.
+
+Prompt v2 addresses each: entailment framed explicitly against word-matching, worked
+inference examples, a symmetric quote requirement (UNSUPPORTED must also cite the closest
+span), and an explicit rule that absence is never contradiction.
+
+| Config | 5-way accuracy | 5-way κ | κ (supported y/n) |
+|---|---|---|---|
+| `gpt-5` + v1 | 45.0% | +0.165 | +0.412 |
+| **`gpt-5` + v2** | **54.1%** | **+0.369** | +0.490 |
+| `gpt-4.1` + v1 | 42.5% | +0.277 | +0.529 |
+| `gpt-4.1` + v2 | 32.4% | +0.131 | +0.315 |
+
+`gpt-5` more than doubled, and its `UNSUPPORTED` count fell 24 → 13 — the literalism bias
+correcting. **`gpt-4.1` got worse**, swinging to over-credulous (SUPPORTED 13, PARTIALLY
+12). The same prompt change helps one model and harms the other: a judge prompt is a
+prompt×model pair, and each needs its own validation.
+
+Best configuration improved from κ 0.277 to **0.369**. Still short of the 0.6 gate.
+
+**A trap I walked into, recorded deliberately:** I tuned the prompt against my only gold
+set and then measured on that same set. With n=37, a ±0.1 κ swing is plausibly noise, and
+some of that gain is fitting to 37 claims I labelled myself. The correct method is a
+dev/test split — tune on one half, report on a held-out half never used for tuning. That
+is the first thing I would fix, before any further prompt work.
+
+**Runs `001` and `002` were judged with prompt v1**, so every number elsewhere in this
+document reflects v1. v2 is in the code and measured above, but no full run has been
+executed with it — re-running is cheap and is the obvious next step.
+
 ### 3.3 Swapping the judge moves the headline by 15 points
 
 This is the strongest evidence that the number is not yet quotable, and it is

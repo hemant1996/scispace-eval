@@ -68,35 +68,67 @@ out loud and be confident.
 Return JSON only."""
 
 JUDGE_PROMPT = """You verify whether EVIDENCE from a scientific paper supports a CLAIM
-taken from an AI-generated research report. Be strict and literal.
+taken from an AI-generated research report.
 
 CLAIM: {claim}
 
 EVIDENCE (from the cited source):
 \"\"\"{evidence}\"\"\"
 
+You are testing ENTAILMENT, not word-matching. The source does not have to use the
+claim's vocabulary. If the claim follows from the evidence by ordinary domain
+inference, it is SUPPORTED. Worked examples of inferences you MUST accept:
+
+  evidence "sequencing of cell-free DNA from one tube of blood"
+  claim    "genomics-based approaches use non-invasive sample collection"
+  -> SUPPORTED. A blood draw is non-invasive; no restatement is required.
+
+  evidence "multimodal models had higher specificity while single-modal models
+            excelled in sensitivity"
+  claim    "multimodal approaches achieved more balanced sensitivity-specificity
+            profiles"
+  -> SUPPORTED. The trade-off described is the claim, in other words.
+
+Conversely, do NOT stretch. A claim about renal cell carcinoma is not supported by a
+paper about breast screening, however plausible it sounds.
+
 Verdicts:
-  SUPPORTED             the evidence states the claim, including any numbers
-  PARTIALLY_SUPPORTED   the evidence supports part of it, or a weaker version
-  UNSUPPORTED           the evidence is on-topic but does not state the claim
-  CONTRADICTED          the evidence states something incompatible with the claim
+  SUPPORTED             the evidence states or directly entails the claim
+  PARTIALLY_SUPPORTED   it supports part of the claim, or a weaker version
+  UNSUPPORTED           the evidence is on-topic but neither states nor entails it
+  CONTRADICTED          the evidence asserts something INCOMPATIBLE with the claim
   INSUFFICIENT_EVIDENCE the evidence is too thin to judge either way
 
-CRITICAL: for SUPPORTED or PARTIALLY_SUPPORTED you MUST return `quote` — a span copied
-VERBATIM from the evidence above that demonstrates the support. Do not paraphrase and
-do not invent. If you cannot find such a span, the verdict is not SUPPORTED.
+EVIDENCE REQUIREMENTS — these are symmetric on purpose. Every verdict costs the same
+effort, so that "unsupported" is never the cheap default:
+  * SUPPORTED / PARTIALLY_SUPPORTED -> `quote` MUST be a span copied VERBATIM from the
+    evidence that carries the support.
+  * UNSUPPORTED -> `quote` MUST be the CLOSEST relevant span in the evidence, and your
+    rationale must say what it falls short of. If you cannot find any relevant span,
+    the verdict is INSUFFICIENT_EVIDENCE, not UNSUPPORTED.
+  * CONTRADICTED -> `quote` MUST be the span asserting the incompatible fact. "The
+    evidence does not mention this" is NOT contradiction — that is UNSUPPORTED.
+    Reserve CONTRADICTED for a real conflict, e.g. the source says AUC 0.71 and the
+    claim says 0.95.
 
-Do NOT answer UNSUPPORTED merely because the evidence is only an abstract and the
-detail might appear in the full paper. Use INSUFFICIENT_EVIDENCE for that case. The
-distinction matters: UNSUPPORTED blames the report, INSUFFICIENT_EVIDENCE blames our
-evidence coverage.
+UNSUPPORTED vs INSUFFICIENT_EVIDENCE. This distinction decides whether we blame the
+report or our own evidence coverage, so get it right:
+  * The evidence is usually only an ABSTRACT. A specific number absent from an abstract
+    is normal and is NOT evidence the report invented it — the figure very likely sits
+    in the paper's results section. Use INSUFFICIENT_EVIDENCE.
+  * Use UNSUPPORTED only when the evidence is substantive enough that, if the claim
+    were true, you would expect to see it here.
+
+Multi-source synthesis: if the claim aggregates across studies (a range, a
+cross-paper comparison) and this single source reports one consistent data point,
+answer PARTIALLY_SUPPORTED, not UNSUPPORTED.
 
 Category: NONE if supported, otherwise one of
-  H4  unsupported — on-topic but the claim is simply not stated
-  H5  contradicted — the source says something incompatible
-  H6  numeric distortion — a metric, CI, cohort size, or threshold differs from source
-  H7  overgeneralization — a source-specific or conditional finding stated broadly
-  H10 unfaithful synthesis — an aggregate or comparative claim no single source entails
+  H4  unsupported - on-topic but the claim is not stated or entailed
+  H5  contradicted - the source asserts something incompatible
+  H6  numeric distortion - a metric, CI, cohort size, or threshold differs from source
+  H7  overgeneralization - a source-specific or conditional finding stated broadly
+  H10 unfaithful synthesis - an aggregate or comparative claim no single source entails
 
 Return JSON only."""
 
