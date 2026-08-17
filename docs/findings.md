@@ -157,7 +157,52 @@ citation-integrity problem (it lends borrowed authority to opinion) but not fabr
 My claim extractor marked only 20 of 700 claims as `BACKGROUND`. That threshold is too
 permissive and is the single biggest correction I would make next.
 
-### 3.2 Abstract-only evidence inflates the lower bound
+### 3.2 Swapping the judge moves the headline by 15 points
+
+This is the strongest evidence that the number is not yet quotable, and it is
+measured rather than argued.
+
+Run `002-P01` re-judged the **identical claims against the identical evidence**, changing
+only the judge model. Nothing about the report differed. Results:
+
+| Run | Judge | Hallucination interval |
+|---|---|---|
+| `001-P01` | `gpt-5` | 60.6% – 80.2% |
+| `002-P01` | `gpt-4.1` | 45.4% – 66.4% |
+
+**The lower bound moves 15.2 points on judge choice alone.**
+
+Agreement over 921 paired verdicts:
+
+| Measure | Value |
+|---|---|
+| Raw agreement (5-way) | 74.6% |
+| **Cohen's κ (5-way)** | **0.560** |
+| Raw agreement (hallucination yes/no) | 84.3% |
+| **Cohen's κ (hallucination yes/no)** | **0.670** |
+
+κ = 0.56 is "moderate" on the Landis–Koch scale and **below the 0.6 gate I set in the
+implementation plan before seeing any results**. By my own pre-committed criterion, the
+claim-level metrics are not yet trustworthy enough to quote as headline numbers.
+
+The disagreements are systematic rather than random, which is diagnostic:
+
+| `gpt-5` said | `gpt-4.1` said | n |
+|---|---|---|
+| UNSUPPORTED | PARTIALLY_SUPPORTED | 59 |
+| UNSUPPORTED | INSUFFICIENT_EVIDENCE | 47 |
+| PARTIALLY_SUPPORTED | SUPPORTED | 30 |
+| INSUFFICIENT_EVIDENCE | SUPPORTED | 27 |
+
+Every large disagreement runs the same direction: **`gpt-5` is systematically stricter.**
+It is not that the two judges disagree about *which* claims are problematic — the binary
+κ of 0.67 says they largely agree on that — but about *how much credit* partial evidence
+deserves. Which is exactly the judgement call §3.1 and §3.3 say is being made badly.
+
+This substitutes for, but does not replace, a human gold set: it bounds judge *variance*,
+not judge *accuracy*. Two models can agree and both be wrong.
+
+### 3.3 Abstract-only evidence inflates the lower bound
 
 I hand-adjudicated a random sample of 12 verdicts against their evidence:
 
@@ -178,7 +223,7 @@ systematic, and it pushes the *lenient* bound upward — the bound that was supp
 conservative. On the sampled rate, roughly 2/12 of `UNSUPPORTED` verdicts are
 misclassified this way.
 
-### 3.3 Sentence-level citation inheritance inflates the denominator
+### 3.4 Sentence-level citation inheritance inflates the denominator
 
 Every atomic claim inherits **all** citations from its source sentence. A sentence with
 4 claims and 2 citations produces 8 judge jobs, and several pair a claim with a citation
@@ -194,16 +239,18 @@ problem and is not solved here.
 > and it claims to have evaluated all 357 retrieved studies when it extracted data from
 > 90. Claim-level grounding is measurably weak — support for specific numeric claims is
 > 32.5% on abstract-only evidence — but the precise hallucination rate is not
-> established by this run and needs the three corrections in §3 plus a human-labelled
-> gold set before it should be quoted.
+> established by this run. Swapping the judge model moves it 15 points (κ = 0.56,
+> below our own 0.6 ship gate), so it needs the corrections in §3 plus a human-labelled
+> gold set before it should be quoted as a single figure.
 
 ---
 
 ## 4. What is missing
 
-**Judge validation is the significant gap.** The design calls for a 40-claim
-hand-labelled gold set with Cohen's κ, and it is not done — so every §3 number lacks an
-error bar. The sampler is built (`tools/make_gold_template.py`, stratified, with the
+**A human gold set is still the significant gap.** The cross-model run in §3.2 gives a
+measured error bar on judge *variance* (κ = 0.56), which is real and pre-committed
+against — but it does not establish judge *accuracy*. Two models can agree and both be
+wrong. The design calls for a 40-claim hand-labelled gold set, and that is not done. The sampler is built (`tools/make_gold_template.py`, stratified, with the
 judge's answers written to a separate file so labelling is not anchored) and
 `halleval validate` will compute κ, per-label precision/recall, and a confusion matrix
 the moment labels exist. My 12-verdict adjudication in §3.2 is a stand-in, not a
@@ -239,6 +286,20 @@ precisely because they were verified by hand; the judge-derived numbers in §3 a
 for the same reason.
 
 ---
+
+## Runs
+
+| Run | Judge | Claims | Judged | Fabricated refs | Hallucination |
+|---|---|---|---|---|---|
+| `001-P01` | `gpt-5` | 700 | 743 | 0.0% | 60.6% – 80.2% |
+| `002-P01` | `gpt-4.1` | 700 | 743 | 0.0% | 45.4% – 66.4% |
+
+Both frozen under `runs/` with full provenance — git SHA, per-stage model, input file
+hash, thresholds. Browse them, drill into any claim, and see the judge-reliability
+comparison at **http://localhost:8787** (`python3 tools/serve_dashboard.py`).
+
+Note that the deterministic findings in §1 are **identical across both runs**, which is
+the point of separating them: no judge, no variance.
 
 ## Reproducing
 

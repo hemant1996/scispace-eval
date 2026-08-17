@@ -28,6 +28,17 @@ from .s6_score import score
 from .s7_report import render_markdown
 
 STAGES = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]
+
+
+def _now() -> str:
+    import datetime
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+
+def _fmt(x: float | None) -> str:
+    return "  n/a" if x is None else f"{x:5.1%}"
+
+
 DIRS = {"S1": "01_reports", "S2": "02_sources", "S3": "03_claims",
         "S4": "04_evidence", "S5": "05_verdicts", "S6": "06_scores"}
 
@@ -136,14 +147,37 @@ def run_stage(stage: str, report_id: str, settings, llm, workers: int = 8) -> No
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="halleval")
-    ap.add_argument("command", choices=["run", "validate"])
-    ap.add_argument("--report-id", required=True)
+    ap.add_argument("command", choices=["run", "validate", "snapshot", "runs"])
+    ap.add_argument("--report-id", help="e.g. P01; not needed for `runs`")
     ap.add_argument("--stage", help="single stage, e.g. S2")
     ap.add_argument("--all", action="store_true", help="run S1..S7")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--notes", help="free-text note recorded in the run manifest")
+    ap.add_argument("--no-snapshot", action="store_true",
+                    help="skip freezing this run into runs/")
     args = ap.parse_args(argv)
 
     settings = load_settings()
+
+    if args.command != "runs" and not args.report_id:
+        raise SystemExit("--report-id is required for this command")
+
+    if args.command == "runs":
+        from .runs import list_runs
+        runs = list_runs()
+        if not runs:
+            print("no runs yet — try: halleval run --report-id P01 --all")
+        for m in runs:
+            print(f"{m.run_id:14} {m.created_at[:16]}  {m.report_id}  judge={m.model_judge:12} "
+                  f"halluc={_fmt(m.hallucination_lenient)}-{_fmt(m.hallucination_strict)}  "
+                  f"claims={m.n_claims}")
+        return 0
+
+    if args.command == "snapshot":
+        from .runs import snapshot
+        m = snapshot(args.report_id, settings, _now(), notes=args.notes)
+        print(f"snapshot -> runs/{m.run_id}  ({len(m.stages_present)} stages)")
+        return 0
 
     if args.command == "validate":
         from .validate import validate_against_gold
@@ -161,6 +195,12 @@ def main(argv=None) -> int:
     llm = LLM(settings, Cache(settings.cache_dir)) if needs_llm else None
     for stage in stages:
         run_stage(stage, args.report_id, settings, llm, args.workers)
+
+    # A full pipeline run is frozen into runs/ so its numbers carry provenance.
+    if args.all and not args.no_snapshot:
+        from .runs import snapshot
+        m = snapshot(args.report_id, settings, _now(), notes=args.notes)
+        print(f"\nsnapshot -> runs/{m.run_id}")
     return 0
 
 

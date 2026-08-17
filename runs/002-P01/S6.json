@@ -1,0 +1,166 @@
+{
+  "report_id": "P01",
+  "n_references": 51,
+  "n_claims": 700,
+  "n_check_worthy": 680,
+  "fabricated_reference_rate": 0.0,
+  "reference_metadata_error_rate": 0.0392156862745098,
+  "uncited_assertion_rate": 0.2661764705882353,
+  "citation_precision": 0.4288577154308617,
+  "citation_recall": 0.31470588235294117,
+  "claim_support_rate": 0.3364737550471063,
+  "contradiction_rate": 0.009421265141318977,
+  "hallucination_rate_strict": 0.6635262449528937,
+  "hallucination_rate_lenient": 0.4535666218034993,
+  "category_counts": {
+    "H8": 181,
+    "H4": 325,
+    "H7": 69,
+    "H6": 17,
+    "H3": 122,
+    "H10": 3,
+    "H5": 3
+  },
+  "evidence_level_counts": {
+    "NONE": 181,
+    "ABSTRACT": 741,
+    "METADATA_ONLY": 2
+  },
+  "provenance_findings": [
+    "[H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: \"All studies included in this report were evaluated for methodological rigor.\"",
+    "[H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: \"All studies included in this report were evaluated for performance metrics.\"",
+    "[H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: \"All studies included in this report were evaluated for clinical applicability.\""
+  ],
+  "by_claim_type": {
+    "NUMERIC_PERFORMANCE": {
+      "n": 249.0,
+      "support_rate": 0.5060240963855421,
+      "hallucination_lenient": 0.285140562248996,
+      "hallucination_strict": 0.4939759036144578
+    },
+    "CAUSAL": {
+      "n": 204.0,
+      "support_rate": 0.20588235294117646,
+      "hallucination_lenient": 0.6813725490196079,
+      "hallucination_strict": 0.7941176470588235
+    },
+    "DESCRIPTIVE": {
+      "n": 203.0,
+      "support_rate": 0.3251231527093596,
+      "hallucination_lenient": 0.47783251231527096,
+      "hallucination_strict": 0.6748768472906403
+    },
+    "COMPARATIVE": {
+      "n": 73.0,
+      "support_rate": 0.2191780821917808,
+      "hallucination_lenient": 0.410958904109589,
+      "hallucination_strict": 0.7808219178082192
+    },
+    "PROVENANCE": {
+      "n": 14.0,
+      "support_rate": 0.0,
+      "hallucination_lenient": 0.0,
+      "hallucination_strict": 1.0
+    }
+  },
+  "by_section": {
+    "sec19": {
+      "n": 123.0,
+      "support_rate": 0.3089430894308943,
+      "hallucination_lenient": 0.5203252032520326,
+      "hallucination_strict": 0.6910569105691057
+    },
+    "sec22": {
+      "n": 84.0,
+      "support_rate": 0.27380952380952384,
+      "hallucination_lenient": 0.6547619047619048,
+      "hallucination_strict": 0.7261904761904762
+    },
+    "sec21": {
+      "n": 78.0,
+      "support_rate": 0.1282051282051282,
+      "hallucination_lenient": 0.782051282051282,
+      "hallucination_strict": 0.8717948717948718
+    },
+    "sec20": {
+      "n": 52.0,
+      "support_rate": 0.21153846153846154,
+      "hallucination_lenient": 0.46153846153846156,
+      "hallucination_strict": 0.7884615384615384
+    },
+    "sec15": {
+      "n": 51.0,
+      "support_rate": 0.29411764705882354,
+      "hallucination_lenient": 0.5098039215686274,
+      "hallucination_strict": 0.7058823529411765
+    },
+    "sec04": {
+      "n": 45.0,
+      "support_rate": 0.8666666666666667,
+      "hallucination_lenient": 0.06666666666666667,
+      "hallucination_strict": 0.13333333333333333
+    },
+    "sec13": {
+      "n": 45.0,
+      "support_rate": 0.0,
+      "hallucination_lenient": 0.7111111111111111,
+      "hallucination_strict": 1.0
+    },
+    "sec16": {
+      "n": 45.0,
+      "support_rate": 0.35555555555555557,
+      "hallucination_lenient": 0.28888888888888886,
+      "hallucination_strict": 0.6444444444444445
+    },
+    "sec09": {
+      "n": 41.0,
+      "support_rate": 0.6097560975609756,
+      "hallucination_lenient": 0.1951219512195122,
+      "hallucination_strict": 0.3902439024390244
+    },
+    "sec05": {
+      "n": 34.0,
+      "support_rate": 0.5294117647058824,
+      "hallucination_lenient": 0.11764705882352941,
+      "hallucination_strict": 0.47058823529411764
+    },
+    "sec06": {
+      "n": 33.0,
+      "support_rate": 0.3939393939393939,
+      "hallucination_lenient": 0.12121212121212122,
+      "hallucination_strict": 0.6060606060606061
+    },
+    "sec08": {
+      "n": 28.0,
+      "support_rate": 0.8928571428571429,
+      "hallucination_lenient": 0.07142857142857142,
+      "hallucination_strict": 0.10714285714285714
+    },
+    "sec17": {
+      "n": 28.0,
+      "support_rate": 0.39285714285714285,
+      "hallucination_lenient": 0.32142857142857145,
+      "hallucination_strict": 0.6071428571428571
+    },
+    "sec12": {
+      "n": 24.0,
+      "support_rate": 0.041666666666666664,
+      "hallucination_lenient": 0.9166666666666666,
+      "hallucination_strict": 0.9583333333333334
+    },
+    "sec10": {
+      "n": 18.0,
+      "support_rate": 0.0,
+      "hallucination_lenient": 0.5,
+      "hallucination_strict": 1.0
+    },
+    "sec02": {
+      "n": 14.0,
+      "support_rate": 0.35714285714285715,
+      "hallucination_lenient": 0.07142857142857142,
+      "hallucination_strict": 0.6428571428571429
+    }
+  },
+  "corpus_retrieved": 357,
+  "corpus_extracted": 90
+}

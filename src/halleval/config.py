@@ -41,10 +41,13 @@ def load_settings(path: pathlib.Path | None = None) -> Settings:
     models = cfg.get("models", {})
     # EVAL_MODEL, when set, overrides every stage — useful for a single-model A/B.
     override = os.environ.get("EVAL_MODEL")
+    # JUDGE_MODEL swaps only the judge, so a cross-model reliability run reuses the
+    # exact same extracted claims instead of confounding extraction with judging.
+    judge_override = os.environ.get("JUDGE_MODEL")
     return Settings(
-        model=override or models.get("judge", "gpt-4.1"),
+        model=judge_override or override or models.get("judge", "gpt-4.1"),
         model_extract=override or models.get("extract", "gpt-4.1"),
-        model_judge=override or models.get("judge", "gpt-4.1"),
+        model_judge=judge_override or override or models.get("judge", "gpt-4.1"),
         model_screen=override or models.get("screen", "gpt-4.1"),
         temperature=cfg["judge"]["temperature"],
         self_consistency_samples=cfg["judge"]["self_consistency_samples"],
