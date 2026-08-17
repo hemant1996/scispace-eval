@@ -1,0 +1,23 @@
+{
+    "query": "AI-based early cancer detection using medical imaging deep learning AUC sensitivity specificity",
+    "criteria": {
+        "required_relevance_criteria": [
+            {
+                "name": "AI-based early cancer detection",
+                "description": "The paper must focus on the use of Artificial Intelligence (AI) for the early detection of cancer.",
+                "weight": 0.4
+            },
+            {
+                "name": "Medical imaging deep learning",
+                "description": "The paper must specifically employ deep learning techniques applied to medical imaging for the purpose of cancer detection.",
+                "weight": 0.4
+            },
+            {
+                "name": "Performance metrics",
+                "description": "The paper must discuss or report performance metrics including AUC, sensitivity, and specificity in the context of cancer detection.",
+                "weight": 0.2
+            }
+        ],
+        "nice_to_have_relevance_criteria": null
+    }
+}

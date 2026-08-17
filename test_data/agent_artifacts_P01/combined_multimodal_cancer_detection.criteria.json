@@ -1,0 +1,23 @@
+{
+    "query": "multimodal AI cancer detection combining imaging genomics clinical data performance comparison",
+    "criteria": {
+        "required_relevance_criteria": [
+            {
+                "name": "Multimodal AI for Cancer Detection",
+                "description": "The paper must discuss the use of multimodal AI specifically for the purpose of cancer detection.",
+                "weight": 0.4
+            },
+            {
+                "name": "Integration of Imaging, Genomics, and Clinical Data",
+                "description": "The paper must address the combination of imaging data, genomics data, and clinical data within the AI model for cancer detection.",
+                "weight": 0.3
+            },
+            {
+                "name": "Performance Comparison",
+                "description": "The paper must include a performance comparison (e.g., comparing the multimodal approach against unimodal approaches or different multimodal configurations).",
+                "weight": 0.3
+            }
+        ],
+        "nice_to_have_relevance_criteria": null
+    }
+}

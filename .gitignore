@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.cache/
+data/01_reports/
+data/02_sources/
+data/03_claims/
+data/04_evidence/
+data/05_verdicts/
+data/06_scores/
+reports/
+.pytest_cache/
+*.egg-info/

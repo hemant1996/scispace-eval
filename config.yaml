@@ -1,0 +1,18 @@
+judge:
+  temperature: 0.0
+  self_consistency_samples: 3
+  self_consistency_temperature: 0.3
+  max_evidence_chars: 12000
+
+resolve:
+  title_match_threshold: 88.0      # rapidfuzz token_set_ratio, accept at/above
+  title_review_threshold: 75.0     # between this and accept => AMBIGUOUS, needs human
+  year_tolerance: 1                # preprint vs journal year drift
+
+provenance:
+  corpus_claim_tolerance: 1.5      # claimed studies / actual corpus above this => H9
+
+paths:
+  data: data
+  reports: reports
+  cache: .cache

@@ -1,0 +1,710 @@
+"Paper Title","Paper Link","Publication Year","Publication Type","Publication Title","Author Names","DOI","PDF Link","Abstract"
+"Development of a deep learning-based automated diagnostic system (DLADS) for classifying mammographic lesions - a first large-scale multi-institutional clinical trial in Japan.","https://scispace.com/paper/40608200","2025","Journal Article","Breast cancer (Tokyo, Japan)","Yamaguchi
+Koyama
+Inoue
+Ban
+Hirokaga
+Kujiraoka
+Okanami
+Shinohara
+Tsunoda
+Uematsu
+Mukai","10.1007/s12282-025-01741-3","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12394324/pdf","Recently, western countries have built evidence on mammographic artificial Intelligence-computer-aided diagnosis (AI-CADx) systems; however, their effectiveness has not yet been sufficiently validated in Japanese women. In this study, we aimed to establish a Japanese mammographic AI-CADx system for the first time."
+"International evaluation of an AI system for breast cancer screening.","https://scispace.com/paper/31894144","2020","Journal Article","Nature","McKinney
+Sieniek
+Godbole
+Godwin
+Antropova
+Ashrafian
+Back
+Chesus
+Corrado
+Darzi
+Etemadi
+Garcia-Vicente
+Gilbert
+Halling-Brown
+Hassabis
+Jansen
+Karthikesalingam
+Kelly
+King
+Ledsam
+Melnick
+Mostofi
+Peng
+Reicher
+Romera-Paredes
+Sidebottom
+Suleyman
+Tse
+Young
+De Fauw
+Shetty","10.1038/s41586-019-1799-6","","Screening mammography aims to identify breast cancer at earlier stages of the disease, when treatment can be more successful"
+"Artificial intelligence-supported screen reading versus standard double reading in the Mammography Screening with Artificial Intelligence trial (MASAI): a clinical safety analysis of a randomised, controlled, non-inferiority, single-blinded, screening accuracy study.","https://scispace.com/paper/37541274","2023","Journal Article","The Lancet. Oncology","Lång
+Josefsson
+Larsson
+Larsson
+Högberg
+Sartor
+Hofvind
+Andersson
+Rosso","10.1016/S1470-2045(23)00298-X","","Retrospective studies have shown promising results using artificial intelligence (AI) to improve mammography screening accuracy and reduce screen-reading workload; however, to our knowledge, a randomised trial has not yet been conducted. We aimed to assess the clinical safety of an AI-supported screen-reading protocol compared with standard screen reading by radiologists following mammography."
+"Large-scale pancreatic cancer detection via non-contrast CT and deep learning.","https://scispace.com/paper/37985692","2023","Journal Article","Nature medicine","Cao
+Xia
+Yao
+Han
+Lambert
+Zhang
+Tang
+Jin
+Jiang
+Fang
+Nogues
+Li
+Guo
+Wang
+Fang
+Qiu
+Hou
+Kovarnik
+Vocka
+Lu
+Chen
+Chen
+Liu
+Zhou
+Xie
+Zhang
+Lu
+Hager
+Yuille
+Lu
+Shao
+Shi
+Zhang
+Liang
+Zhang
+Lu","10.1038/s41591-023-02640-w","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10719100/pdf","Pancreatic ductal adenocarcinoma (PDAC), the most deadly solid malignancy, is typically detected late and at an inoperable stage. Early or incidental detection is associated with prolonged survival, but screening asymptomatic individuals for PDAC using a single test remains unfeasible due to the low prevalence and potential harms of false positives. Non-contrast computed tomography (CT), routinely performed for clinical indications, offers the potential for large-scale screening, however, identification of PDAC using non-contrast CT has long been considered impossible. Here, we develop a deep learning approach, pancreatic cancer detection with artificial intelligence (PANDA), that can detect and classify pancreatic lesions with high accuracy via non-contrast CT. PANDA is trained on a dataset of 3,208 patients from a single center. PANDA achieves an area under the receiver operating characteristic curve (AUC) of 0.986-0.996 for lesion detection in a multicenter validation involving 6,239 patients across 10 centers, outperforms the mean radiologist performance by 34.1% in sensitivity and 6.3% in specificity for PDAC identification, and achieves a sensitivity of 92.9% and specificity of 99.9% for lesion detection in a real-world multi-scenario validation consisting of 20,530 consecutive patients. Notably, PANDA utilized with non-contrast CT shows non-inferiority to radiology reports (using contrast-enhanced CT) in the differentiation of common pancreatic lesion subtypes. PANDA could potentially serve as a new tool for large-scale pancreatic cancer screening."
+"Standalone AI for Breast Cancer Detection at Screening Digital Mammography and Digital Breast Tomosynthesis: A Systematic Review and Meta-Analysis.","https://scispace.com/paper/37219445","2023","Journal Article","Radiology","Yoon
+Strand
+Baltzer
+Conant
+Gilbert
+Lehman
+Morris
+Mullen
+Nishikawa
+Sharma
+Vejborg
+Moy
+Mann","10.1148/radiol.222639","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10315526/pdf","Background There is considerable interest in the potential use of artificial intelligence (AI) systems in mammographic screening. However, it is essential to critically evaluate the performance of AI before it can become a modality used for independent mammographic interpretation. Purpose To evaluate the reported standalone performances of AI for interpretation of digital mammography and digital breast tomosynthesis (DBT). Materials and Methods A systematic search was conducted in PubMed, Google Scholar, Embase (Ovid), and Web of Science databases for studies published from January 2017 to June 2022. Sensitivity, specificity, and area under the receiver operating characteristic curve (AUC) values were reviewed. Study quality was assessed using the Quality Assessment of Diagnostic Accuracy Studies 2 and Comparative (QUADAS-2 and QUADAS-C, respectively). A random effects meta-analysis and meta-regression analysis were performed for overall studies and for different study types (reader studies vs historic cohort studies) and imaging techniques (digital mammography vs DBT). Results In total, 16 studies that include 1 108 328 examinations in 497 091 women were analyzed (six reader studies, seven historic cohort studies on digital mammography, and four studies on DBT). Pooled AUCs were significantly higher for standalone AI than radiologists in the six reader studies on digital mammography (0.87 vs 0.81, "
+"AI recognition of patient race in medical imaging: a modelling study.","https://scispace.com/paper/35568690","2022","Journal Article","The Lancet. Digital health","Gichoya
+Banerjee
+Bhimireddy
+Burns
+Celi
+Chen
+Correa
+Dullerud
+Ghassemi
+Huang
+Kuo
+Lungren
+Palmer
+Price
+Purkayastha
+Pyrros
+Oakden-Rayner
+Okechukwu
+Seyyed-Kalantari
+Trivedi
+Wang
+Zaiman
+Zhang","10.1016/S2589-7500(22)00063-2","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9650160/pdf","Previous studies in medical imaging have shown disparate abilities of artificial intelligence (AI) to detect a person's race, yet there is no known correlation for race on medical imaging that would be obvious to human experts when interpreting the images. We aimed to conduct a comprehensive evaluation of the ability of AI to recognise a patient's racial identity from medical images."
+"Stand-Alone Artificial Intelligence for Breast Cancer Detection in Mammography: Comparison With 101 Radiologists.","https://scispace.com/paper/30834436","2019","Journal Article","Journal of the National Cancer Institute","Rodriguez-Ruiz
+Lång
+Gubern-Merida
+Broeders
+Gennaro
+Clauser
+Helbich
+Chevalier
+Tan
+Mertelmeier
+Wallis
+Andersson
+Zackrisson
+Mann
+Sechopoulos","10.1093/jnci/djy222","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6748773/pdf","Artificial intelligence (AI) systems performing at radiologist-like levels in the evaluation of digital mammography (DM) would improve breast cancer screening accuracy and efficiency. We aimed to compare the stand-alone performance of an AI system to that of radiologists in detecting breast cancer in DM."
+"Software using artificial intelligence for nodule and cancer detection in CT lung cancer screening: systematic review of test accuracy studies.","https://scispace.com/paper/39322406","2024","Journal Article","Thorax","Geppert
+Asgharzadeh
+Brown
+Stinton
+Helm
+Jayakody
+Todkill
+Gallacher
+Ghiasvand
+Patel
+Auguste
+Tsertsvadze
+Chen
+Grove
+Shinkins
+Clarke
+Taylor-Phillips","10.1136/thorax-2024-221662","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11503082/pdf","To examine the accuracy and impact of artificial intelligence (AI) software assistance in lung cancer screening using CT."
+"Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study: a randomised, controlled, non-inferiority, single-blinded, population-based, screening-accuracy trial.","https://scispace.com/paper/41620232","2026","Journal Article","Lancet (London, England)","Gommers
+Hernström
+Josefsson
+Sartor
+Schmidt
+Hjelmgren
+Larsson
+Hofvind
+Andersson
+Rosso
+Hagberg
+Lång","10.1016/S0140-6736(25)02464-X","","Evidence indicates that artificial intelligence (AI) can improve mammography screening by increasing cancer detection and reducing screen reading workload, but its effect on interval cancers (primary breast cancers diagnosed between two screening rounds or within 2 years after the last scheduled screening that were not detected at screening) is unknown. We aimed to compare the interval cancer rate in AI-supported mammography screening with standard double reading without AI."
+"External Testing of a Deep Learning Model for Lung Cancer Risk from Low-Dose Chest CT.","https://scispace.com/paper/40762850","2025","Journal Article","Radiology","Lee
+Chae
+Lu
+Chang
+Lee
+Goo
+Choi
+Kim","10.1148/radiol.243393","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12405708/pdf","Background Sybil, an open-source deep learning model that uses low-dose CT (LDCT) for lung cancer prediction, requires rigorous external testing to confirm generalizability. Additionally, its utility in identifying individuals with high risk who never smoked or have light smoking histories remains unanswered. Purpose To externally test Sybil for identifying individuals with high risk for lung cancer within an Asian health checkup cohort. Materials and Methods This retrospective study analyzed LDCT scans from a single medical checkup facility in a study sample of individuals aged 50-80 years, collected between January 2004 and December 2021, with at least one follow-up scan. The predictive performance of the model for lung cancer risk over a 6-year period was assessed using the time-dependent area under the receiver operating characteristic curve (AUC). These evaluations were conducted in the overall study sample and within subgroups of patients with heavy (at least 20 pack-years) and never- or light smoking histories (ie, ever smoking [median, 2 pack-years]; ineligible for lung cancer screening per 2021 U.S. Preventive Services Task Force recommendations). Additionally, performance was evaluated according to the visibility of lung cancers on baseline LDCT scans. Results: Among 18 057 individuals (median age, 56 years [IQR, 52-61 years]; 11 267 male), 92 lung cancers were diagnosed (0.5%) within 6 years. Of these, 2848 had heavy smoking histories and 9943 had never- or light smoking histories, with 24 (0.8%) and 41 (0.4%) lung cancers, respectively. Sybil achieved AUCs of 0.91 for 1-year risk and 0.74 for 6-year risk. In the heavy-smoking subgroup, 1-year AUC was 0.94 (for visible lung cancers) and 6-year AUC was 0.70 (for future lung cancers). For the never- or light-smoking subgroup, Sybil had an AUC of 0.89 for visible lung cancers and 0.56 for future lung cancers. Conclusion: Sybil demonstrated excellent discriminative performance for visible lung cancers and acceptable performance for future lung cancers in Asian individuals with heavy smoking history but demonstrated poor performance for future lung cancers in a never- or light-smoking subgroup. © RSNA, 2025 "
+"Cancer Detection in Breast MRI Screening via Explainable AI Anomaly Detection.","https://scispace.com/paper/40662973","2025","Journal Article","Radiology","Oviedo
+Kazerouni
+Liznerski
+Xu
+Hirano
+Vandermeulen
+Kloft
+Blum
+Alessio
+Li
+Weeks
+Dodhia
+Lavista Ferres
+Rahbar
+Partridge","10.1148/radiol.241629","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12314762/pdf","Background Artificial intelligence (AI) models hold potential to increase the accuracy and efficiency of breast MRI screening; however, existing models have not been rigorously evaluated in populations with low cancer prevalence and lack interpretability, both of which are essential for clinical adoption. Purpose To develop an explainable AI model for cancer detection at breast MRI that is effective in both high- and low-cancer-prevalence settings. Materials and Methods This retrospective study included 9738 breast MRI examinations from a single institution (2005-2022), with external testing in a publicly available multicenter dataset (221 examinations). In total, 9567 consecutive examinations were used to develop an explainable fully convolutional data description (FCDD) anomaly detection model to detect malignancies on contrast-enhanced MRI scans. Performance was evaluated in three cohorts: grouped cross-validation (for both balanced [20.0% malignant] and imbalanced [1.85% malignant] detection tasks), an internal independent test set (171 examinations), and an external dataset. Explainability was assessed through pixelwise comparisons with reference-standard malignancy annotations. Statistical significance was assessed using the Wilcoxon signed rank test. Results FCDD outperformed the benchmark binary cross-entropy (BCE) model in cross-validation for both balanced (mean area under the receiver operating characteristic curve [AUC] = 0.84 ± 0.01 [SD] vs 0.81 ± 0.01; "
+"Artificial Intelligence for Breast Cancer Screening: Trade-offs between Sensitivity and Specificity.","https://scispace.com/paper/38717286","2024","Journal Article","Radiology. Artificial intelligence","Bahl
+Do","10.1148/ryai.240184","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11140497/pdf","No abstract available"
+"Artificial Intelligence Improves Breast Cancer Screening in Study.","https://scispace.com/paper/32044919","2020","Journal Article","JAMA","Abbasi","10.1001/jama.2020.0370","","No abstract available"
+"Adaptive Dual-Task Deep Learning for Automated Thyroid Cancer Triaging at Screening US.","https://scispace.com/paper/40202416","2025","Journal Article","Radiology. Artificial intelligence","Wu
+Li
+Tong
+Liu
+Cui
+Hu
+Cheng
+Ke
+Lin
+Lv
+Liu
+Ren
+Liu
+Yang
+Wang","10.1148/ryai.240271","","Purpose To develop an adaptive dual-task deep learning model (ThyNet-S) for detection and classification of thyroid lesions at US screening. Materials and Methods This retrospective study used a multicenter dataset comprising 35 008 thyroid US images of 23 294 individual examinations (mean age, 40.4 years ± 13.1 [SD]; 17 587 female) from seven medical centers from January 2009 to December 2021. Of these, 29 004 images were used for model development and 6004 images for validation. The model determined cancer risk for each image and automatically triaged images with normal thyroid and benign nodules by dynamically integrating lesion detection through pixel-level feature analysis and lesion classification through deep semantic features analysis. Diagnostic performance of screening assisted by the model (ThyNet-S triaged screening) and traditional screening (radiologists alone) was assessed by comparing sensitivity, specificity, accuracy, and area under the receiver operating characteristic curve using the McNemar test and DeLong test. The influence of ThyNet-S on radiologist workload and clinical decision-making was also assessed. Results ThyNet-S-assisted triaged screening achieved a higher area under the receiver operating characteristic curve than original screening with six senior and six junior radiologists (0.93 vs 0.91 and 0.92 vs 0.88, respectively; all "
+"AI to Reduce the Interval Cancer Rate of Screening Digital Breast Tomosynthesis.","https://scispace.com/paper/40728399","2025","Journal Article","Radiology","Bahl
+Langarica
+Lamb
+Kniss
+Do","10.1148/radiol.241050","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12314764/pdf","Background Given the lack of long-term outcome data for screening digital breast tomosynthesis (DBT), the interval cancer rate is a commonly used surrogate for patient outcomes. Purpose To evaluate the performance of an artificial intelligence (AI) algorithm in detecting and localizing interval cancers at screening DBT and to validate the diagnostic threshold of the algorithm by analyzing its performance across interval, true-positive, true-negative, and false-positive screening DBT examinations. Materials and Methods Screening DBT examinations performed immediately before confirmed interval cancer diagnoses between February 2011 and June 2023 at an academic institution were retrospectively analyzed by a U.S. Food and Drug Administration-cleared AI algorithm. Lesions marked by AI on DBT sections were assigned a score from 0 to 100, with the examination-level score reflecting the highest lesion score. AI-positive examinations (score ≥10) were independently reviewed by two breast imaging radiologists to determine whether AI annotations corresponded to the site of the subsequent cancer. Imaging and clinicopathologic features were compared between interval cancers detected and not detected by AI using the Wilcoxon signed rank test and Fisher exact test. Using the same threshold score, 1000 true-positive, true-negative, and false-positive screening DBT examinations were also analyzed by AI. Results Among 224 interval cancers in 224 women (mean age, 61 years ± 14 [SD]), AI correctly localized 32.6% (73 of 224) of the cancers at retrospective evaluation of the screening DBT examinations. Features associated with interval cancers detected by AI (versus not detected) included larger size at surgical pathology (37 vs 22 mm; "
+"Hopes and Hypes for Artificial Intelligence in Colorectal Cancer Screening.","https://scispace.com/paper/33989659","2021","Journal Article","Gastroenterology","Mori
+Bretthauer
+Kalager","10.1053/j.gastro.2021.04.078","","No abstract available"
+"External Test of a Deep Learning Algorithm for Pulmonary Nodule Malignancy Risk Stratification Using European Screening Data.","https://scispace.com/paper/40956165","2025","Journal Article","Radiology","Antonissen
+Venkadesh
+Dinnessen
+Scholten
+Saghir
+Silva
+Pastorino
+Sidorenkov
+Heuvelmans
+de Bock
+Mohamed Hoesein
+de Jong
+Groen
+Vliegenthart
+Gietema
+Prokop
+Schaefer-Prokop
+Jacobs","10.1148/radiol.250874","","Background Low-dose CT screening reduces lung cancer-related deaths but has high rates of false-positive findings. A deep learning (DL) algorithm could improve nodule risk stratification but requires robust external testing. Purpose To externally test a DL algorithm for nodule malignancy risk estimation using pooled data from three large European lung cancer screening trials. Materials and Methods In this retrospective study, a DL algorithm trained on National Lung Screening Trial data was externally tested using baseline CT scans from the Danish Lung Cancer Screening Trial, the Multicentric Italian Lung Detection trial, and the Dutch-Belgian Lung Cancer Screening Trial. Performance was assessed across the pooled cohort and two subsets: subset A, including indeterminate nodules (5-15 mm); and subset B, including cancers size-matched to benign nodules (1:2 ratio). Performance, including the area under the receiver operating characteristic curve (AUC), was compared with the Pan-Canadian Early Detection of Lung Cancer (PanCan) model. Results The pooled cohort included 4146 participants (median age, 58 years; 78% male participants; median smoking history, 38 pack-years) with 7614 benign and 180 malignant nodules. The DL algorithm achieved AUCs of 0.98, 0.96, and 0.94 for cancers diagnosed within 1 year, 2 years, and throughout screening, respectively, compared with 0.98, 0.94, and 0.93 ("
+"How Should Artificial Intelligence Screen for Skin Cancer and Deliver Diagnostic Predictions to Patients?","https://scispace.com/paper/30140854","2018","Journal Article","JAMA dermatology","Zakhem
+Motosko
+Ho","10.1001/jamadermatol.2018.2714","","No abstract available"
+"A deep learning-based multimodal medical imaging model for breast cancer screening.","https://scispace.com/paper/40287494","2025","Journal Article","Scientific reports","Chen
+Pan
+Zhu
+Liu
+Zhao
+Feng
+Zhang
+Wu
+Cai
+Luo
+Lin
+Wang
+Ye
+Gao
+Zhou
+Beatson
+Tang
+Ming
+Wang
+Deng
+Zhou","10.1038/s41598-025-99535-2","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12033348/pdf","In existing breast cancer prediction research, most models rely solely on a single type of imaging data, which limits their performance. To overcome this limitation, the present study explores breast cancer prediction models based on multimodal medical images (mammography and ultrasound images) and compares them with single-modal models. We collected medical imaging data from 790 patients, including 2,235 mammography images and 1,348 ultrasound images, and conducted a comparison using six deep learning classification models to identify the best model for constructing the multimodal classification model. Performance was evaluated using metrics such as area under the receiver operating characteristic curve (AUC), sensitivity, specificity, precision, and accuracy to compare the multimodal and single-modal classification models. Experimental results demonstrate that the multimodal classification model outperforms single-modal models in terms of specificity (96.41% (95% CI:93.10%-99.72%)), accuracy (93.78% (95% CI:87.67%-99.89%)), precision (83.66% (95% CI:76.27%-91.05%)), and AUC (0.968 (95% CI:0.947-0.989)), while single-modal models excel in sensitivity. Additionally, heatmap visualization was used to further validate the classification performance of the multimodal model. In conclusion, our multimodal classification model shows strong potential in breast cancer screening tasks, effectively assisting physicians in improving screening accuracy."
+"Ipsilateral Lesion Detection Refinement for Tomosynthesis.","https://scispace.com/paper/37227903","2023","Journal Article","IEEE transactions on medical imaging","Ren
+Liu
+Ge
+Liang
+Xu
+Grimm
+Go
+Marks
+Lo","10.1109/TMI.2023.3280135","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11033619/pdf","Computer-aided detection (CAD) frameworks for breast cancer screening have been researched for several decades. Early adoption of deep-learning models in CAD frameworks has shown greatly improved detection performance compared to traditional CAD on single-view images. Recently, studies have improved performance by merging information from multiple views within each screening exam. Clinically, the integration of lesion correspondence during screening is a complicated decision process that depends on the correct execution of several referencing steps. However, most multi-view CAD frameworks are deep-learning-based black-box techniques. Fully end-to-end designs make it very difficult to analyze model behaviors and fine-tune performance. More importantly, the black-box nature of the techniques discourages clinical adoption due to the lack of explicit reasoning for each multi-view referencing step. Therefore, there is a need for a multi-view detection framework that can not only detect cancers accurately but also provide step-by-step, multi-view reasoning. In this work, we present Ipsilateral-Matching-Refinement Networks (IMR-Net) for digital breast tomosynthesis (DBT) lesion detection across multiple views. Our proposed framework adaptively refines the single-view detection scores based on explicit ipsilateral lesion matching. IMR-Net is built on a robust, single-view detection CAD pipeline with a commercial development DBT dataset of 24675 DBT volumetric views from 8034 exams. Performance is measured using location-based, case-level receiver operating characteristic (ROC) and case-level free-response ROC (FROC) analysis."
+"Machine Learning-Assisted Multimodal Early Screening of Lung Cancer Based on a Multiplexed Laser-Induced Graphene Immunosensor.","https://scispace.com/paper/40644803","2025","Journal Article","ACS nano","Cai
+Ke
+Du
+Dong
+Gai
+Gao
+Yang
+Han
+Du
+Qiang
+Wang
+Wei
+Fan
+Wang","10.1021/acsnano.5c02822","","Lung cancer remains the leading cause of cancer-related mortality worldwide, largely due to late-stage diagnosis. Early detection is critical for improving patient outcomes, yet current screening methods, such as low-dose computed tomography (CT), often lack the sensitivity and specificity required for early-stage detection. Here, we present a multimodal early screening platform that integrates a multiplexed laser-induced graphene (LIG) immunosensor with machine learning to enhance the accuracy of lung cancer diagnosis. Our platform enables the rapid, cost-effective, and simultaneous detection of four tumor markers─neuron-specific enolase (NSE), carcinoembryonic antigen (CEA), p53, and SOX2─with limits of detection (LOD) as low as 1.62 pg/mL. By combining proteomic data from the immunosensor with deep learning-based CT imaging features and clinical data, we developed a multimodal predictive model that achieves an area under the curve (AUC) of 0.936, significantly outperforming single-modality approaches. This platform offers a transformative solution for early lung cancer screening, particularly in resource-limited settings, and provides potential technical support for precision medicine in oncology."
+"Artificial Intelligence-Driven Mammography-Based Future Breast Cancer Risk Prediction: A Systematic Review.","https://scispace.com/paper/37949155","2024","Journal Article","Journal of the American College of Radiology : JACR","Schopf
+Ramwala
+Lowry
+Hofvind
+Marinovich
+Houssami
+Elmore
+Dontchos
+Lee
+Lee","10.1016/j.jacr.2023.10.018","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10926179/pdf","To summarize the literature regarding the performance of mammography-image based artificial intelligence (AI) algorithms, with and without additional clinical data, for future breast cancer risk prediction."
+"Performance of Lung Cancer Prediction Models for Screening-detected, Incidental, and Biopsied Pulmonary Nodules.","https://scispace.com/paper/39907586","2025","Journal Article","Radiology. Artificial intelligence","Li
+Xu
+Krishnan
+Gao
+Kammer
+Antic
+Xiao
+Knight
+Martinez
+Paez
+Lentz
+Deppen
+Grogan
+Lasko
+Sandler
+Maldonado
+Landman","10.1148/ryai.230506","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11950892/pdf","Purpose To evaluate the performance of eight lung cancer prediction models on patient cohorts with screening-detected, incidentally detected, and bronchoscopically biopsied pulmonary nodules. Materials and Methods This study retrospectively evaluated promising predictive models for lung cancer prediction in three clinical settings: lung cancer screening with low-dose CT, incidentally detected pulmonary nodules, and nodules deemed suspicious enough to warrant a biopsy. The area under the receiver operating characteristic curve of eight validated models, including logistic regressions on clinical variables and radiologist nodule characterizations, artificial intelligence (AI) on chest CT scans, longitudinal imaging AI, and multimodal approaches for prediction of lung cancer risk was assessed in nine cohorts ("
+"Artificial intelligence in mammography: a systematic review of the external validation.","https://scispace.com/paper/39380589","2024","Journal Article","Revista brasileira de ginecologia e obstetricia : revista da Federacao Brasileira das Sociedades de Ginecologia e Obstetricia","Branco
+Franco
+de Oliveira
+Carneiro
+de Carvalho
+de Souza
+Leandro
+Cândido","10.61622/rbgo/2024rbgo71","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11460423/pdf","To conduct a systematic review of external validation studies on the use of different Artificial Intelligence algorithms in breast cancer screening with mammography."
+"Artificial Intelligence Detection Scores in Screening Mammography for Early Breast Cancer Alerts.","https://scispace.com/paper/42262245","2026","Journal Article","Radiology","Hickman
+Gialias
+Schurz
+Cossío
+Choi
+Tsirikoglou
+Gustafsson
+Zackrisson
+Strand","10.1148/radiol.251309","","Background Artificial intelligence (AI)-based computer-aided detection (CAD) systems have demonstrated clinically significant performance in mammographic screening in both retrospective and prospective studies. However, the role of AI in early cancer detection requires further evaluation. Purpose To demonstrate how AI scores in individuals diagnosed with breast cancer may increase up to 10 years before their diagnosis, compared with individuals who remain cancer-free. Materials and Methods A retrospective study using the Validation of Artificial Intelligence for Breast Imaging (VAI-B) database, covering four regions in Sweden from January 2008 to April 2019, was carried out. For each individual, all mammographic examinations were included (maximum of 10 years before diagnosis in those who developed cancer). Upsampling was performed to provide a representative 1% cancer proportion. Three commercial AI CAD systems (AI-1, AI-2, and AI-3) provided raw examination-level AI scores, which were converted to rank-order percentile AI scores. Temporal changes in AI scores were analyzed, and receiver operating characteristic curve analyses were conducted. Results A total of 31 394 individuals (with 88 963 examinations) were included, of whom 12 072 (38.5%) were diagnosed with cancer. The median age at screening was 57.6 years (IQR, 48.9-65.2 years). At 90% specificity, the proportion of cancers potentially flagged by AI-1, AI-2, and AI-3 was 12.7%, 13.8%, and 17.0%, respectively, at 10 years before diagnosis; 19.0%, 19.6%, and 19.7%, respectively, at 6 years before diagnosis; and 24.2%, 23.3%, and 25.2%, respectively, at 4 years before diagnosis. For all time points combined, excluding screen detection, the area under the receiver operating characteristic curve (AUC) ranged from 0.63 to 0.67 for the three AI CAD systems, compared with an AUC of 0.57 for mammographic density as the predictor (all "
+"Deep learning performance for detection and classification of microcalcifications on mammography.","https://scispace.com/paper/37934382","2023","Journal Article","European radiology experimental","Pesapane
+Trentin
+Ferrari
+Signorelli
+Tantrige
+Montesano
+Cicala
+Virgoli
+D'Acquisto
+Nicosia
+Origgi
+Cassano","10.1186/s41747-023-00384-3","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10630180/pdf","Breast cancer screening through mammography is crucial for early detection, yet the demand for mammography services surpasses the capacity of radiologists. Artificial intelligence (AI) can assist in evaluating microcalcifications on mammography. We developed and tested an AI model for localizing and characterizing microcalcifications."
+"Performance of artificial intelligence in breast cancer screening programmes: a systematic review.","https://scispace.com/paper/41475802","2025","Journal Article","BMJ open","Jassim
+Otoom
+Nair
+Hashem","10.1136/bmjopen-2025-111360","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13059960/pdf","With growing interest in applying artificial intelligence (AI) to population breast cancer screening, the evidence base has expanded rapidly. This systematic review aims to systematically review and summarise the published evidence on the use of AI in breast cancer screening."
+"Optimizing early screening for hepatocellular carcinoma: Diagnostic value of ultrasonography combined with serum biomarkers.","https://scispace.com/paper/40660552","2025","Journal Article","Medicine","Yan","10.1097/MD.0000000000043205","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12262973/pdf","This study assesses the diagnostic performance of ultrasonography combined with serum biomarkers (alpha-fetoprotein [AFP], serum amyloid A [SAA], and C-reactive protein [CRP]) for early detection of hepatocellular carcinoma (HCC) in high-risk individuals, and to evaluate diagnostic agreement using the kappa coefficient to inform optimized screening strategies. A retrospective cohort of 100 high-risk patients screened for HCC between January 2022 and December 2023 was analyzed. Patients were assigned to an experimental group (n = 50; ultrasound + AFP, SAA, CRP) or a control group (n = 50; AFP, SAA, CRP only). Diagnostic performance was evaluated by detection rate, sensitivity, specificity, positive predictive value, negative predictive value, and agreement with contrast-enhanced CT and pathology, using the kappa coefficient (κ). The experimental group exhibited significantly higher detection rate (76.0% vs 50.0%, P = .01), sensitivity (88.4% vs 64.1%, P = .01), specificity (92.0% vs 78.0%, P = .04), positive predictive value (95.0% vs 78.1%, P = .02), and negative predictive value (82.1% vs 64.0%, P = .03). The kappa coefficient indicated good diagnostic agreement in the experimental group (κ = 0.81) and moderate agreement in the control group (κ = 0.56). Ultrasonography combined with AFP, SAA, and CRP significantly improves early HCC detection and diagnostic consistency and may serve as a routine screening tool in high-risk populations. Integration with artificial intelligence and elastography may further enhance screening accuracy."
+"Advances in early detection of non-small cell lung cancer: A comprehensive review.","https://scispace.com/paper/39300939","2024","Journal Article","Cancer medicine","Kenaan
+Hanna
+Sardini
+Iyoun
+Layka
+Hannouneh
+Alshehabi","10.1002/cam4.70156","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11413414/pdf","Lung cancer has the highest mortality rate among malignancies globally. In addition, due to the growing number of smokers there is considerable concern over its growth. Early detection is an essential step towards reducing complications in this regard and helps to ensure the most effective treatment, reduce health care costs, and increase survival rates."
+"Early automated detection system for skin cancer diagnosis using artificial intelligent techniques.","https://scispace.com/paper/38679633","2024","Journal Article","Scientific reports","Mahmoud
+Soliman","10.1038/s41598-024-59783-0","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11056372/pdf","Recently, skin cancer is one of the spread and dangerous cancers around the world. Early detection of skin cancer can reduce mortality. Traditional methods for skin cancer detection are painful, time-consuming, expensive, and may cause the disease to spread out. Dermoscopy is used for noninvasive diagnosis of skin cancer. Artificial Intelligence (AI) plays a vital role in diseases' diagnosis especially in biomedical engineering field. The automated detection systems based on AI reduce the complications in the traditional methods and can improve skin cancer's diagnosis rate. In this paper, automated early detection system for skin cancer dermoscopic images using artificial intelligent is presented. Adaptive snake (AS) and region growing (RG) algorithms are used for automated segmentation and compared with each other. The results show that AS is accurate and efficient (accuracy = 96%) more than RG algorithm (accuracy = 90%). Artificial Neural networks (ANN) and support vector machine (SVM) algorithms are used for automated classification compared with each other. The proposed system with ANN algorithm shows high accuracy (94%), precision (96%), specificity (95.83%), sensitivity (recall) (92.30%), and F1-score (0.94). The proposed system is easy to use, time consuming, enables patients to make early detection for skin cancer and has high efficiency."
+"Potential Time and Recall Benefits for Adaptive AI-Based Breast Cancer MRI Screening.","https://scispace.com/paper/40622738","2025","Journal Article","Journal of magnetic resonance imaging : JMRI","Balkenende
+Ferm
+van Veldhuizen
+Brunekreef
+Teuwen
+Mann","10.1002/jmri.70034","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12435120/pdf","Abbreviated breast MRI protocols are advocated for breast screening as they limit acquisition duration and increase resource availability. However, radiologists' specificity may be slightly lowered when only such short protocols are evaluated. An adaptive approach, where a full protocol is performed only when abnormalities are detected by artificial intelligence (AI)-based models in the abbreviated protocol, might improve and speed up MRI screening. This study explores the potential benefits of such an approach."
+"Impact of artificial intelligence in breast cancer screening with mammography.","https://scispace.com/paper/35763243","2022","Journal Article","Breast cancer (Tokyo, Japan)","Dang
+Chazard
+Poncelet
+Serb
+Rusu
+Pauwels
+Parsy
+Poclet
+Cauliez
+Engelaere
+Ramette
+Brienne
+Dujardin
+Laurent","10.1007/s12282-022-01375-9","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9587927/pdf","To demonstrate that radiologists, with the help of artificial intelligence (AI), are able to better classify screening mammograms into the correct breast imaging reporting and data system (BI-RADS) category, and as a secondary objective, to explore the impact of AI on cancer detection and mammogram interpretation time."
+"Validation of artificial intelligence software for automatic calcium scoring in cardiac and chest computed tomography.","https://scispace.com/paper/40690836","2025","Journal Article","European journal of radiology","Hamelink
+Nie
+Severijn
+van Tuinen
+van Ooijen
+Kwee
+Dorrius
+van der Harst
+Vliegenthart","10.1016/j.ejrad.2025.112323","","Coronary artery calcium scoring (CACS), i.e. quantification of Agatston (AS) or volume score (VS), can be time consuming. The aim of this study was to compare automated, artificial intelligence (AI)-based CACS to manual scoring, in cardiac and chest CT for lung cancer screening."
+"Influence of AI Decision Support on Radiologists' Performance and Visual Search in Screening Mammography.","https://scispace.com/paper/40626877","2025","Journal Article","Radiology","Gommers
+Verboom
+Duvivier
+van Rooden
+van Raamt
+Houwers
+Naafs
+Duijm
+Eckstein
+Abbey
+Broeders
+Sechopoulos","10.1148/radiol.243688","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12314766/pdf","Background Artificial intelligence (AI) decision support may improve radiologist performance during screening mammography interpretation, but its effect on radiologists' visual search behavior remains unclear. Purpose To compare radiologist performance and visual search patterns when reading screening mammograms with and without an AI decision support system. Materials and Methods In this retrospective multireader multicase study, 12 breast screening radiologists with 4-32 years of experience (median, 12 years) from 10 institutions evaluated screening mammograms acquired between September 2016 and May 2019. Assessments were conducted unaided and with a Food and Drug Administration-approved, European Commission-marked AI decision support system, which assigns a region suspicion score from 1 to 100, with 100 indicating the highest malignancy likelihood. An eye tracker monitored readers' eye movements. Area under the receiver operating characteristic curve (AUC), sensitivity, and specificity between unaided and AI-assisted reading were compared using multireader multicase analysis software. Reading times, breast fixation coverage (percentage breast covered by fixations within 2.5° visual angle radius), fixation time, and time to first fixation within the lesion region were compared using bootstrap resampling ("
+"Evaluation of AI for prostate cancer detection in biparametric-MRI screening population data.","https://scispace.com/paper/41359160","2026","Journal Article","European radiology","Langkilde
+Gren
+Wallström
+Kuczera
+Maier","10.1007/s00330-025-12198-5","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13086701/pdf","The goal of this study was to curate a prostate MRI dataset from a screening population and to train and evaluate a deep-learning segmentation method on the same data."
+"Artificial intelligence in breast cancer screening: primary care provider preferences.","https://scispace.com/paper/33367670","2021","Journal Article","Journal of the American Medical Informatics Association : JAMIA","Hendrix
+Hauber
+Lee
+Bansal
+Veenstra","10.1093/jamia/ocaa292","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8200265/pdf","Artificial intelligence (AI) is increasingly being proposed for use in medicine, including breast cancer screening (BCS). Little is known, however, about referring primary care providers' (PCPs') preferences for this technology."
+"Opportunistic osteoporosis screening using chest CT with artificial intelligence.","https://scispace.com/paper/35931902","2022","Journal Article","Osteoporosis international : a journal established as result of cooperation between the European Foundation for Osteoporosis and the National Osteoporosis Foundation of the USA","Yang
+Liao
+Wang
+Chen
+He
+Ji
+Xiao
+Lu
+Fan
+Nie
+Wang
+Qi
+Yang","10.1007/s00198-022-06491-y","","Osteoporosis has a high incidence and a low detection rate. If it is not detected in time, it will cause osteoporotic fracture and other serious consequences. This study showed that the attenuation values of vertebrae on chest CT could be used for opportunistic screening of osteoporosis. This will be beneficial to improve the detection rate of osteoporosis and reduce the incidence of adverse events caused by osteoporosis."
+"Deep Learning-Based Reconstruction Improves the Image Quality of Low-Dose CT Colonography.","https://scispace.com/paper/38290889","2024","Journal Article","Academic radiology","Chen
+Huang
+Feng
+Zou
+Kong
+Zhu
+Dai
+Zhao
+Zhang
+Luo","10.1016/j.acra.2024.01.021","","To evaluate the image quality of low-dose CT colonography (CTC) using deep learning-based reconstruction (DLR) compared to iterative reconstruction (IR)."
+"Review of medical image recognition technologies to detect melanomas using neural networks.","https://scispace.com/paper/32921304","2020","Journal Article","BMC bioinformatics","Efimenko
+Ignatev
+Koshechkin","10.1186/s12859-020-03615-1","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7488698/pdf","Melanoma is one of the most aggressive types of cancer that has become a world-class problem. According to the World Health Organization estimates, 132,000 cases of the disease and 66,000 deaths from malignant melanoma and other forms of skin cancer are reported annually worldwide ( https://apps.who.int/gho/data/?theme=main ) and those numbers continue to grow. In our opinion, due to the increasing incidence of the disease, it is necessary to find new, easy to use and sensitive methods for the early diagnosis of melanoma in a large number of people around the world. Over the last decade, neural networks show highly sensitive, specific, and accurate results."
+"Deep Neural Networks Improve Radiologists' Performance in Breast Cancer Screening.","https://scispace.com/paper/31603772","2020","Journal Article","IEEE transactions on medical imaging","Wu
+Phang
+Park
+Shen
+Huang
+Zorin
+Jastrzebski
+Fevry
+Katsnelson
+Kim
+Wolfson
+Parikh
+Gaddam
+Lin
+Ho
+Weinstein
+Reig
+Gao
+Toth
+Pysarenko
+Lewin
+Lee
+Airola
+Mema
+Chung
+Hwang
+Samreen
+Kim
+Heacock
+Moy
+Cho
+Geras","10.1109/TMI.2019.2945514","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7427471/pdf","We present a deep convolutional neural network for breast cancer screening exam classification, trained, and evaluated on over 200000 exams (over 1000000 images). Our network achieves an AUC of 0.895 in predicting the presence of cancer in the breast, when tested on the screening population. We attribute the high accuracy to a few technical advances. 1) Our network's novel two-stage architecture and training procedure, which allows us to use a high-capacity patch-level network to learn from pixel-level labels alongside a network learning from macroscopic breast-level labels. 2) A custom ResNet-based network used as a building block of our model, whose balance of depth and width is optimized for high-resolution medical images. 3) Pretraining the network on screening BI-RADS classification, a related task with more noisy labels. 4) Combining multiple input views in an optimal way among a number of possible choices. To validate our model, we conducted a reader study with 14 readers, each reading 720 screening mammogram exams, and show that our model is as accurate as experienced radiologists when presented with the same data. We also show that a hybrid model, averaging the probability of malignancy predicted by a radiologist with a prediction of our neural network, is more accurate than either of the two separately. To further understand our results, we conduct a thorough analysis of our network's performance on different subpopulations of the screening population, the model's design, training procedure, errors, and properties of its internal representations. Our best models are publicly available at https://github.com/nyukat/breast_cancer_classifier."
+"Population-wide evaluation of artificial intelligence and radiologist assessment of screening mammograms.","https://scispace.com/paper/37938386","2024","Journal Article","European radiology","Kühl
+Elhakim
+Stougaard
+Rasmussen
+Nielsen
+Gerke
+Larsen
+Graumann","10.1007/s00330-023-10423-7","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11166831/pdf","To validate an AI system for standalone breast cancer detection on an entire screening population in comparison to first-reading breast radiologists."
+"AI as an independent second reader in detection of clinically relevant breast cancers within a population-based screening programme in the Netherlands: a retrospective cohort study.","https://scispace.com/paper/40816977","2025","Journal Article","The Lancet. Digital health","van Winkel
+Peters
+Janssen
+Kroes
+Loehrer
+Gommers
+Sechopoulos
+de Munck
+Teuwen
+Broeders
+Karssemeijer
+Mann","10.1016/j.landig.2025.100882","","Breast cancer screening programmes have shown to reduce mortality, but current methods face challenges such as limited mammographic sensitivity, limited resources, and variability in radiologist expertise. Artificial intelligence (AI) offers potential to improve screening accuracy and efficiency. This study simulated different screening scenarios, evaluating the performance of population-based breast cancer screening when using an AI system as a stand-alone reader or second reader."
+"Artificial intelligence for ultrasonographic detection and diagnosis of hepatocellular carcinoma and cholangiocarcinoma.","https://scispace.com/paper/39232086","2024","Journal Article","Scientific reports","Chaiteerakij
+Ariyaskul
+Kulkraisri
+Apiparakoon
+Sukcharoen
+Chaichuen
+Pensuwan
+Tiyarattanachai
+Rerknimitr
+Marukatat","10.1038/s41598-024-71657-z","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11375009/pdf","The effectiveness of ultrasonography (USG) in liver cancer screening is partly constrained by the operator's expertise. We aimed to develop and evaluate an AI-assisted system for detecting and classifying focal liver lesions (FLLs) from USG images. This retrospective study incorporated 26,288 USG images from 5444 patients to train YOLOv5 model for FLLs detection and classification of seven different types of FLLs, including hepatocellular carcinoma (HCC), cholangiocarcinoma (CCA), focal fatty infiltration, focal fatty sparing (FFS), cyst, hemangioma, and regenerative nodules. AI model performance was assessed for detection and diagnosis of the FLLs on a per-image and per-lesion basis. The AI achieved an overall FLLs detection rate of 84.8% (95%CI:83.3-86.4), with consistent performance for FLLs ≤ 1 cm and > 1 cm. It also exhibited sensitivity and specificity for distinguishing malignant FLLs from other benign FLLs at 97.0% (95%CI:95. 9-98.2) and 97.0% (95%CI:95.9-98.1), respectively. Among specific FLL types, CCA detection rate was at 92.2% (95%CI:88.0-96.4), followed by FFS at 89.7% (95%CI:87.1-92.3), and HCC at 82.3% (95%CI:77.1-87.5). The specificities and NPVs for regenerative nodules were 100% and 99.9% (95%CI:99.8-100.0), respectively. Our AI model can potentially assist physicians in FLLs detection and diagnosis during USG examinations. Further external validation is needed for clinical application."
+"Early Detection of Breast Cancer in MRI Using AI.","https://scispace.com/paper/39482209","2025","Journal Article","Academic radiology","Hirsch
+Huang
+Makse
+Martinez
+Hughes
+Eskreis-Winkler
+Pinker
+Morris
+Parra
+Sutton","10.1016/j.acra.2024.10.014","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11875922/pdf","To develop and evaluate an AI algorithm that detects breast cancer in MRI scans up to one year before radiologists typically identify it, potentially enhancing early detection in high-risk women."
+"Evaluation of emphysema on thoracic low-dose CTs through attention-based multiple instance deep learning.","https://scispace.com/paper/36681685","2023","Journal Article","Scientific reports","Fuhrman
+Yip
+Zhu
+Jirapatnakul
+Li
+Henschke
+Yankelevitz
+Giger","10.1038/s41598-023-27549-9","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9867724/pdf","In addition to lung cancer, other thoracic abnormalities, such as emphysema, can be visualized within low-dose CT scans that were initially obtained in cancer screening programs, and thus, opportunistic evaluation of these diseases may be highly valuable. However, manual assessment for each scan is tedious and often subjective, thus we have developed an automatic, rapid computer-aided diagnosis system for emphysema using attention-based multiple instance deep learning and 865 LDCTs. In the task of determining if a CT scan presented with emphysema or not, our novel Transfer AMIL approach yielded an area under the ROC curve of 0.94 ± 0.04, which was a statistically significant improvement compared to other methods evaluated in our study following the Delong Test with correction for multiple comparisons. Further, from our novel attention weight curves, we found that the upper lung demonstrated a stronger influence in all scan classes, indicating that the model prioritized upper lobe information. Overall, our novel Transfer AMIL method yielded high performance and provided interpretable information by identifying slices that were most influential to the classification decision, thus demonstrating strong potential for clinical implementation."
+"Automated detection of incidental abdominal aortic aneurysms on computed tomography.","https://scispace.com/paper/38091064","2024","Journal Article","Abdominal radiology (New York)","Chatterjee
+Shen
+Mukherjee
+Lee
+Garrett
+Zacharias
+Pickhardt
+Summers","10.1007/s00261-023-04119-1","","To detect and assess abdominal aortic aneurysms (AAAs) on CT in a large asymptomatic adult patient population using fully-automated deep learning software."
+"Deep Convolutional Neural Networks for breast cancer screening.","https://scispace.com/paper/29477427","2018","Journal Article","Computer methods and programs in biomedicine","Chougrad
+Zouaki
+Alheyane","10.1016/j.cmpb.2018.01.011","","Radiologists often have a hard time classifying mammography mass lesions which leads to unnecessary breast biopsies to remove suspicions and this ends up adding exorbitant expenses to an already burdened patient and health care system."
+"Evaluation of a Mammography-based Deep Learning Model for Breast Cancer Risk Prediction in a Triennial Screening Program.","https://scispace.com/paper/41147910","2025","Journal Article","Radiology","Rothwell
+Rogers
+Payne
+Huang
+Kaggie
+Hickman
+Kilburn-Toppin
+Kasmai
+Juette
+Gilbert","10.1148/radiol.250391","","Background Deep learning risk algorithms for personalized breast cancer screening outperform traditional methods in retrospective evaluations, but triennial screening assessments are lacking. Purpose To evaluate the predictive ability of 3-year risk scores generated by a deep learning algorithm (Mirai) to identify women who developed interval cancers (ICs) in the UK breast screening program, which invites women aged 50-70 years for triennial mammography. Materials and Methods For this retrospective study, Mirai processed digital screening mammograms with negative results collected from a 3-year cohort (January 2014 to December 2016) across two sites and two primary mammography systems. Exclusions included screen-detected cancers (baseline and next round), implants, and nonstandard views. The reference standard was no cancer diagnosis within 40 months of negative screening, confirmed histopathologically. The primary objective was predicting ICs at 1-, 2-, and 3-year time points after baseline screening. Secondary objectives were assessing predictions across age quartiles and Breast Imaging Reporting and Data System (BI-RADS) breast densities. Areas under the receiver operating characteristic curve (AUCs) and true positives (ICs) were calculated across operating thresholds. Risk score distributions were compared with the Mann-Whitney "
+"Artificial intelligence as an independent reader of risk-dominant lung nodules: influence of CT reconstruction parameters.","https://scispace.com/paper/40883523","2026","Journal Article","European radiology","Mao
+Heuvelmans
+van Tuinen
+Yu
+Yi
+Oudkerk
+Ye
+de Bock
+Dorrius","10.1007/s00330-025-11949-8","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12963105/pdf","To assess the impact of reconstruction parameters on AI's performance in detecting and classifying risk-dominant nodules in a baseline low-dose CT (LDCT) screening among a Chinese general population."
+"Deep learning model for fully automated breast cancer detection system from thermograms.","https://scispace.com/paper/35030211","2022","Journal Article","PloS one","Mohamed
+Rashed
+Gaber
+Karam","10.1371/journal.pone.0262349","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8759675/pdf","Breast cancer is one of the most common diseases among women worldwide. It is considered one of the leading causes of death among women. Therefore, early detection is necessary to save lives. Thermography imaging is an effective diagnostic technique which is used for breast cancer detection with the help of infrared technology. In this paper, we propose a fully automatic breast cancer detection system. First, U-Net network is used to automatically extract and isolate the breast area from the rest of the body which behaves as noise during the breast cancer detection model. Second, we propose a two-class deep learning model, which is trained from scratch for the classification of normal and abnormal breast tissues from thermal images. Also, it is used to extract more characteristics from the dataset that is helpful in training the network and improve the efficiency of the classification process. The proposed system is evaluated using real data (A benchmark, database (DMR-IR)) and achieved accuracy = 99.33%, sensitivity = 100% and specificity = 98.67%. The proposed system is expected to be a helpful tool for physicians in clinical use."
+"Artificial intelligence-based smartphone application for skin cancer detection: a prospective diagnostic accuracy study.","https://scispace.com/paper/41701029","2026","Journal Article","The British journal of dermatology","Kips
+Papeleu
+Shen
+Mylle
+Genouw
+Hoorens
+Verhaeghe
+Brochez","10.1093/bjd/ljag057","","Smartphone applications ('apps') that use artificial intelligence (AI) for skin cancer diagnosis may help with early detection. However, prospective studies assessing real-world performance are scarce."
+"Deep Learning to Improve Breast Cancer Detection on Screening Mammography.","https://scispace.com/paper/31467326","2019","Journal Article","Scientific reports","Shen
+Margolies
+Rothstein
+Fluder
+McBride
+Sieh","10.1038/s41598-019-48995-4","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6715802/pdf","The rapid development of deep learning, a family of machine learning techniques, has spurred much interest in its application to medical imaging problems. Here, we develop a deep learning algorithm that can accurately detect breast cancer on screening mammograms using an ""end-to-end"" training approach that efficiently leverages training datasets with either complete clinical annotation or only the cancer status (label) of the whole image. In this approach, lesion annotations are required only in the initial training stage, and subsequent stages require only image-level labels, eliminating the reliance on rarely available lesion annotations. Our all convolutional network method for classifying screening mammograms attained excellent performance in comparison with previous methods. On an independent test set of digitized film mammograms from the Digital Database for Screening Mammography (CBIS-DDSM), the best single model achieved a per-image AUC of 0.88, and four-model averaging improved the AUC to 0.91 (sensitivity: 86.1%, specificity: 80.1%). On an independent test set of full-field digital mammography (FFDM) images from the INbreast database, the best single model achieved a per-image AUC of 0.95, and four-model averaging improved the AUC to 0.98 (sensitivity: 86.7%, specificity: 96.1%). We also demonstrate that a whole image classifier trained using our end-to-end approach on the CBIS-DDSM digitized film mammograms can be transferred to INbreast FFDM images using only a subset of the INbreast data for fine-tuning and without further reliance on the availability of lesion annotations. These findings show that automatic deep learning methods can be readily trained to attain high accuracy on heterogeneous mammography platforms, and hold tremendous promise for improving clinical tools to reduce false positive and false negative screening mammography results. Code and model available at: https://github.com/lishen/end2end-all-conv ."
+"Robustness of convolutional neural networks in recognition of pigmented skin lesions.","https://scispace.com/paper/33423009","2021","Journal Article","European journal of cancer (Oxford, England : 1990)","Maron
+Haggenmüller
+von Kalle
+Utikal
+Meier
+Gellrich
+Hauschild
+French
+Schlaak
+Ghoreschi
+Kutzner
+Heppt
+Haferkamp
+Sondermann
+Schadendorf
+Schilling
+Hekler
+Krieghoff-Henning
+Kather
+Fröhling
+Lipka
+Brinker","10.1016/j.ejca.2020.11.020","","A basic requirement for artificial intelligence (AI)-based image analysis systems, which are to be integrated into clinical practice, is a high robustness. Minor changes in how those images are acquired, for example, during routine skin cancer screening, should not change the diagnosis of such assistance systems."
+"New convolutional neural network model for screening and diagnosis of mammograms.","https://scispace.com/paper/32790772","2020","Journal Article","PloS one","Zhang
+Zhao
+Niu
+Li","10.1371/journal.pone.0237674","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7425967/pdf","Breast cancer is the most common cancer in women and poses a great threat to women's life and health. Mammography is an effective method for the diagnosis of breast cancer, but the results are largely limited by the clinical experience of radiologists. Therefore, the main purpose of this study is to perform two-stage classification (Normal/Abnormal and Benign/Malignancy) of two- view mammograms through convolutional neural network. In this study, we constructed a multi-view feature fusion network model for classification of mammograms from two views, and we proposed a multi-scale attention DenseNet as the backbone network for feature extraction. The model consists of two independent branches, which are used to extract the features of two mammograms from different views. Our work mainly focuses on the construction of multi-scale convolution module and attention module. The final experimental results show that the model has achieved good performance in both classification tasks. We used the DDSM database to evaluate the proposed method. The accuracy, sensitivity and AUC values of normal and abnormal mammograms classification were 94.92%, 96.52% and 94.72%, respectively. And the accuracy, sensitivity and AUC values of benign and malignant mammograms classification were 95.24%, 96.11% and 95.03%, respectively."
+"Performance of Algorithms Submitted in the 2023 RSNA Screening Mammography Breast Cancer Detection AI Challenge.","https://scispace.com/paper/40793948","2025","Journal Article","Radiology","Chen
+Partridge
+Vazirabad
+Ball
+Trivedi
+Kitamura
+Frazer
+Retson
+Yao
+Darker
+Kelil
+Mongan
+Mann
+Moy","10.1148/radiol.241447","","Background The 2023 RSNA Screening Mammography Breast Cancer Detection AI Challenge invited participants to develop artificial intelligence (AI) models capable of independently interpreting mammograms. Purpose To assess the performance of the submitted algorithms, explore the potential for improving performance by combining the best-performing AI algorithms, and investigate how performance was influenced by the demographic and clinical characteristics of the evaluation cohort. Materials and Methods A total of 1687 AI algorithms were submitted from November 2022 to February 2023. Of these, 1537 algorithms were assessed using an evaluation dataset from two sites-one in the United States and one in Australia. Cancer cases were identified at screening and confirmed with pathologic examination; noncancer cases were followed up for at least 1 year. Results for ensemble models of top algorithms were computed by recalling a case when any of the included algorithms indicated recall. Odds ratios (ORs) were used to investigate differences in AI performance when the dataset was stratified by clinical or demographic characteristics. Results The evaluation dataset consisted of 5415 women (median age, 59 years [IQR, 52-66 years]). Among the 1537 AI algorithms, the median recall rate, sensitivity, specificity, and positive predictive value (PPV) were 1.7%, 27.6%, 98.7%, and 36.9%, respectively. For the top-ranked algorithm, the recall rate, sensitivity, specificity, and PPV were 1.5%, 48.6%, 99.5%, and 64.6%, respectively. Ensemble models of the top 3 and top 10 algorithms had a sensitivity of 60.7% and 67.8%, respectively; the corresponding recall rates were 2.4% and 3.5%, and the corresponding specificities were 98.8% and 97.8%. Lower sensitivity was observed for the U.S. dataset than for the Australian dataset (top 3 ensemble model: 52.0% vs 68.1%; OR = 0.51; "
+"Sensitivity of a deep-learning-based breast cancer risk prediction model.","https://scispace.com/paper/40194545","2025","Journal Article","Physics in medicine and biology","Klanecek
+Wang
+Wagner
+Cockmartin
+Marshall
+Schott
+Deatsch
+Studen
+Jarm
+Krajc
+Vrhovec
+Bosmans
+Jeraj","10.1088/1361-6560/adc9f8","",""
+"Evaluation of Combined Artificial Intelligence and Radiologist Assessment to Interpret Screening Mammograms.","https://scispace.com/paper/32119094","2020","Journal Article","JAMA network open","Schaffter
+Buist
+Lee
+Nikulin
+Ribli
+Guan
+Lotter
+Jie
+Du
+Wang
+Feng
+Feng
+Kim
+Albiol
+Albiol
+Morrell
+Wojna
+Ahsen
+Asif
+Jimeno Yepes
+Yohanandan
+Rabinovici-Cohen
+Yi
+Hoff
+Yu
+Chaibub Neto
+Rubin
+Lindholm
+Margolies
+McBride
+Rothstein
+Sieh
+Ben-Ari
+Harrer
+Trister
+Friend
+Norman
+Sahiner
+Strand
+Guinney
+Stolovitzky
+Mackey
+Cahoon
+Shen
+Sohn
+Trivedi
+Shen
+Buturovic
+Pereira
+Cardoso
+Castro
+Kalleberg
+Pelka
+Nedjar
+Geras
+Nensa
+Goan
+Koitka
+Caballero
+Cox
+Krishnaswamy
+Pandey
+Friedrich
+Perrin
+Fookes
+Shi
+Cardoso Negrie
+Kawczynski
+Cho
+Khoo
+Lo
+Sorensen
+Jung","10.1001/jamanetworkopen.2020.0265","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7052735/pdf","Mammography screening currently relies on subjective human interpretation. Artificial intelligence (AI) advances could be used to increase mammography screening accuracy by reducing missed cancers and false positives."
+"Radiomics for early detection of pancreatic cancer: a systematic review and meta-analysis.","https://scispace.com/paper/41707911","2026","Journal Article","Journal of gastrointestinal surgery : official journal of the Society for Surgery of the Alimentary Tract","Alidina
+Hussain
+Banani
+Khan
+Pawlik","10.1016/j.gassur.2026.102374","","Pancreatic ductal adenocarcinoma (PDAC) is one of the lethal malignancies, in which accurate and faster detection is required in high-risk population to improve prognosis and decrease cancer-associated mortality. Currently, radiomics has emerged as a promising computational approach to address this challenge, reporting increased accuracy in differentiating PDAC from benign lesions. Our study aimed to evaluate radiomics-based models derived from computed tomography, magnetic resonance imaging, positron emission tomography, or ultrasound for the detection of PDAC in patients under surveillance."
+"Development and validation of a multimodal deep learning model for early esophageal squamous neoplasia detection and invasion depth prediction.","https://scispace.com/paper/41468904","2026","Journal Article","Endoscopy","Yu
+Wang
+Gao
+Wu
+Chen
+Shi
+Liu
+Zhang
+Xu
+Chen
+Gao
+Yang
+Wang
+Lin","10.1055/a-2780-0974","","Early detection of esophageal squamous cell carcinoma (ESCC) is critical for optimizing patient outcomes. Magnifying endoscopy and endoscopic ultrasonography (EUS) serve as established diagnostic modalities. The multimodal ultrasound and magnifying endoscopic algorithm for early ESCC diagnostics (MUMA-EDx) integrates deep learning-based magnifying endoscopy and EUS imaging to improve early-stage ESCC identification and invasion depth assessment."
+"Deep Learning for Breast Cancer Risk Prediction: Application to a Large Representative UK Screening Cohort.","https://scispace.com/paper/38775671","2024","Journal Article","Radiology. Artificial intelligence","Ellis
+Gomes
+Trumble
+Halling-Brown
+Young
+Chaudhry
+Harris
+Warren","10.1148/ryai.230431","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11294956/pdf","Purpose To develop an artificial intelligence (AI) deep learning tool capable of predicting future breast cancer risk from a current negative screening mammographic examination and to evaluate the model on data from the UK National Health Service Breast Screening Program. Materials and Methods The OPTIMAM Mammography Imaging Database contains screening data, including mammograms and information on interval cancers, for more than 300 000 female patients who attended screening at three different sites in the United Kingdom from 2012 onward. Cancer-free screening examinations from women aged 50-70 years were performed and classified as risk-positive or risk-negative based on the occurrence of cancer within 3 years of the original examination. Examinations with confirmed cancer and images containing implants were excluded. From the resulting 5264 risk-positive and 191 488 risk-negative examinations, training ("

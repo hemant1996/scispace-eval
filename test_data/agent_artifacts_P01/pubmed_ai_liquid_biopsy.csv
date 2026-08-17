@@ -1,0 +1,487 @@
+"Paper Title","Paper Link","Publication Year","Publication Type","Publication Title","Author Names","DOI","PDF Link","Abstract"
+"Integrating genomic features for non-invasive early lung cancer detection.","https://scispace.com/paper/32269342","2020","Journal Article","Nature","Chabon
+Hamilton
+Kurtz
+Esfahani
+Moding
+Stehr
+Schroers-Martin
+Nabet
+Chen
+Chaudhuri
+Liu
+Hui
+Jin
+Azad
+Almanza
+Jeon
+Nesselbush
+Co Ting Keh
+Bonilla
+Yoo
+Ko
+Chen
+Merriott
+Massion
+Mansfield
+Jen
+Ren
+Lin
+Costantino
+Burr
+Tibshirani
+Gambhir
+Berry
+Jensen
+West
+Neal
+Wakelee
+Loo
+Kunder
+Leung
+Lui
+Berry
+Shrager
+Nair
+Haber
+Sequist
+Alizadeh
+Diehn","10.1038/s41586-020-2140-0","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8230734/pdf","Radiologic screening of high-risk adults reduces lung-cancer-related mortality"
+"Clinical Validation of a Cell-Free DNA Fragmentome Assay for Augmentation of Lung Cancer Early Detection.","https://scispace.com/paper/38829053","2024","Journal Article","Cancer discovery","Mazzone
+Bach
+Carey
+Schonewolf
+Bognar
+Ahluwalia
+Cruz-Correa
+Gierada
+Kotagiri
+Lloyd
+Maldonado
+Ortendahl
+Sequist
+Silvestri
+Tanner
+Thompson
+Vachani
+Wong
+Zaidi
+Catallini
+Gershman
+Lumbard
+Millberg
+Nawrocki
+Portwood
+Rangnekar
+Sheridan
+Trivedi
+Wu
+Zong
+Cotton
+Ryan
+Cisar
+Leal
+Dracopoli
+Scharpf
+Velculescu
+Pike","10.1158/2159-8290.CD-24-0519","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11528203/pdf","Lung cancer screening via annual low-dose computed tomography has poor adoption. We conducted a prospective case-control study among 958 individuals eligible for lung cancer screening to develop a blood-based lung cancer detection test that when positive is followed by a low-dose computed tomography. Changes in genome-wide cell-free DNA fragmentation profiles (fragmentomes) in peripheral blood reflected genomic and chromatin characteristics of lung cancer. We applied machine learning to fragmentome features to identify individuals who were more or less likely to have lung cancer. We trained the classifier using 576 cases and controls from study samples and validated it in a held-out group of 382 cases and controls. The validation demonstrated high sensitivity for lung cancer and consistency across demographic groups and comorbid conditions. Applying test performance to the screening eligible population in a 5-year model with modest utilization assumptions suggested the potential to prevent thousands of lung cancer deaths. Significance: Lung cancer screening has poor adoption. Our study describes the development and validation of a novel blood-based lung cancer screening test utilizing a highly affordable, low-coverage genome-wide sequencing platform to analyze cell-free DNA fragmentation patterns. The test could improve lung cancer screening rates leading to substantial public health benefits. See related commentary by Haber and Skates, p. 2025."
+"Early Diagnosis of Ovarian Cancer: A Comprehensive Review of the Advances, Challenges, and Future Directions.","https://scispace.com/paper/40002556","2025","Journal Article","Diagnostics (Basel, Switzerland)","Hong
+Ding","10.3390/diagnostics15040406","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11854769/pdf","Ovarian cancer (OC), the seventh most common cancer in women and the most lethal gynecological malignancy, is a significant global health challenge, with >324,000 new cases and >200,000 deaths being reported annually. OC is characterized by late-stage diagnosis, a poor prognosis, and 5-year survival rates ranging from 93% (early stage) to 20% (advanced stage). Despite advances in genomics and proteomics, effective early-stage diagnostic tools and population-wide screening strategies remain elusive, contributing to high mortality rates. The complex pathogenesis of OC involves diverse histological subtypes and genetic predispositions, including "
+"Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization.","https://scispace.com/paper/37819044","2023","Journal Article","eLife","Nguyen
+Nguyen
+Doan
+Pham
+Nguyen
+Nguyen
+Tran
+Vo
+Phan
+Jasmine
+Nguyen
+Nguyen
+Nguyen
+Nguyen
+Huynh
+Tran
+Dang
+Doan
+Tran
+Nguyen
+Nguyen
+Ho
+Tran
+Pham
+Ho
+Nguyen
+Nguyen
+Nguyen
+Phu
+Phan
+Vo
+Nai
+Tran
+Truong
+Tran
+Le
+Tran
+Duong
+Bach
+Kim
+Pham
+Tran
+Le
+Pham
+Le
+Vo
+Tran
+Nguyen
+Van
+Nguyen
+Tran
+Tran
+Le
+Do
+Phan
+Nguyen
+Nguyen
+Cao
+Do
+Truong
+Tang
+Giang
+Nguyen
+Phan
+Tran","10.7554/eLife.89083","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10567114/pdf","Despite their promise, circulating tumor DNA (ctDNA)-based assays for multi-cancer early detection face challenges in test performance, due mostly to the limited abundance of ctDNA and its inherent variability. To address these challenges, published assays to date demanded a very high-depth sequencing, resulting in an elevated price of test. Herein, we developed a multimodal assay called SPOT-MAS (screening for the presence of tumor by methylation and size) to simultaneously profile methylomics, fragmentomics, copy number, and end motifs in a single workflow using targeted and shallow genome-wide sequencing (~0.55×) of cell-free DNA. We applied SPOT-MAS to 738 non-metastatic patients with breast, colorectal, gastric, lung, and liver cancer, and 1550 healthy controls. We then employed machine learning to extract multiple cancer and tissue-specific signatures for detecting and locating cancer. SPOT-MAS successfully detected the five cancer types with a sensitivity of 72.4% at 97.0% specificity. The sensitivities for detecting early-stage cancers were 73.9% and 62.3% for stages I and II, respectively, increasing to 88.3% for non-metastatic stage IIIA. For tumor-of-origin, our assay achieved an accuracy of 0.7. Our study demonstrates comparable performance to other ctDNA-based assays while requiring significantly lower sequencing depth, making it economically feasible for population-wide screening."
+"Integrating Plasma Cell-Free DNA Fragment End Motif and Size with Genomic Features Enables Lung Cancer Detection.","https://scispace.com/paper/40136052","2025","Journal Article","Cancer research","Lee
+Ahn
+Lee
+Kim
+Park
+Jeong
+Oh
+Kim
+Jung
+Choi
+Kwon
+Wang
+Salmans
+Carson
+Leatham
+Fathe
+Lee
+Jung
+Ki
+Park
+Cho","10.1158/0008-5472.CAN-24-1517","","Early detection of lung cancer is important for improving patient survival rates. Liquid biopsy using whole-genome sequencing of cell-free DNA (cfDNA) offers a promising avenue for lung cancer screening, providing a potential alternative or complementary approach to current screening modalities. Here, we aimed to develop and validate an approach by integrating fragment and genomic features of cfDNA to enhance lung cancer detection accuracy across diverse populations. Deep learning-based classifiers were trained using comprehensive cfDNA fragmentomic features from participants in multi-institutional studies, including a Korean discovery dataset (218 patients with lung cancer and 2,559 controls), a Korean validation dataset (111 patients with lung cancer and 1,136 controls), and an independent Caucasian validation cohort (50 patients with lung cancer and 50 controls). In the discovery dataset, classifiers using fragment end motif by size, a feature that captures both fragment end motif and size profiles, outperformed standalone fragment end motif and fragment size classifiers, achieving an area under the curve (AUC) of 0.917. The ensemble classifier integrating fragment end motif by size and genomic coverage achieved an improved performance, with an AUC of 0.937. This performance extended to the Korean validation dataset and demonstrated ethnic generalizability in the Caucasian validation cohort. Overall, the development of a deep learning-based classifier integrating cfDNA fragmentomic and genomic features in this study highlights the potential for accurate lung cancer detection across diverse populations. Significance: Evaluating fragment-based features and genomic coverage in cell-free DNA offers an accurate lung cancer screening method, promising improvements in early cancer detection and addressing challenges associated with current screening methods."
+"Noninvasive detection of any-stage cancer using free glycosaminoglycans.","https://scispace.com/paper/36469776","2022","Journal Article","Proceedings of the National Academy of Sciences of the United States of America","Bratulic
+Limeta
+Dabestani
+Birgisson
+Enblad
+Stålberg
+Hesselager
+Häggman
+Höglund
+Simonson
+Stålberg
+Lindman
+Bång-Rudenstam
+Ekstrand
+Kumar
+Cavarretta
+Alfano
+Pellegrino
+Mandel-Clausen
+Salanti
+Maccari
+Galeotti
+Volpi
+Daugaard
+Belting
+Lundstam
+Stierner
+Nyman
+Bergman
+Edqvist
+Levin
+Salonia
+Kjölhede
+Jonasch
+Nielsen
+Gatto","10.1073/pnas.2115328119","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9897435/pdf","Cancer mortality is exacerbated by late-stage diagnosis. Liquid biopsies based on genomic biomarkers can noninvasively diagnose cancers. However, validation studies have reported ~10% sensitivity to detect stage I cancer in a screening population and specific types, such as brain or genitourinary tumors, remain undetectable. We investigated urine and plasma free glycosaminoglycan profiles (GAGomes) as tumor metabolism biomarkers for multi-cancer early detection (MCED) of 14 cancer types using 2,064 samples from 1,260 cancer or healthy subjects. We observed widespread cancer-specific changes in biofluidic GAGomes recapitulated in an in vivo cancer progression model. We developed three machine learning models based on urine ("
+"Genomics and the early diagnosis of lung cancer.","https://scispace.com/paper/40255184","2025","Journal Article","Personalized medicine","Pepe
+Bazan Russo
+Gristina
+Gottardo
+Busuito
+Iannì
+Russo
+Scimone
+Palumbo
+Incorvaia
+Badalamenti
+Galvano
+Bazan
+Russo
+Troncone
+Malapelle","10.1080/17410541.2025.2494982","","Lung cancer (LC) remains the leading cause of cancer-related mortality worldwide, with most cases diagnosed at advanced stages, resulting in poor survival rates. Early detection significantly improves outcomes, yet current screening methods, such as low-dose computed tomography (LDCT), are limited by high false-positive rates, radiation exposure, and restricted eligibility criteria. This review highlights the transformative potential of genomic and molecular technologies in advancing the early detection of LC. Key innovations include liquid biopsy tools, such as circulating tumor DNA (ctDNA) and cell-free DNA (cfDNA) analysis, which offer minimally invasive approaches to detect tumor-specific genetic and epigenetic alterations. Emerging biomarkers, including methylation signatures, cfDNA fragmentomics, and multi-omics profiles, demonstrate improved sensitivity and specificity in identifying early-stage tumors. Advanced platforms like next-generation sequencing (NGS) and machine-learning algorithms further enhance diagnostic accuracy. Integrated approaches that combine genomic data with LDCT imaging and artificial intelligence (AI) show promise in addressing current limitations by improving risk stratification and nodule characterization. The review also explores multi-cancer early detection assays and precision diagnostic strategies tailored for diverse at-risk populations. By leveraging these advancements, clinicians can achieve earlier diagnoses, reduce unnecessary procedures, and ultimately decrease LC mortality."
+"Epigenomic Blood-Based Early Detection of Pancreatic Cancer Employing Cell-Free DNA.","https://scispace.com/paper/36967102","2023","Journal Article","Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association","Haan
+Bergamaschi
+Friedl
+Guler
+Ning
+Reggiardo
+Kesling
+Collins
+Gibb
+Hazen
+Bates
+Antoine
+Fraire
+Lopez
+Malta
+Nabiyouni
+Nguyen
+Phillips
+Riviere
+Leighton
+Ellison
+McCarthy
+Scott
+Gigliotti
+Nilson
+Sheard
+Peters
+Bethel
+Chowdhury
+Volkmuth
+Levy","10.1016/j.cgh.2023.03.016","","Early detection of pancreatic cancer (PaC) can drastically improve survival rates. Approximately 25% of subjects with PaC have type 2 diabetes diagnosed within 3 years prior to the PaC diagnosis, suggesting that subjects with type 2 diabetes are at high risk of occult PaC. We have developed an early-detection PaC test, based on changes in 5-hydroxymethylcytosine (5hmC) signals in cell-free DNA from plasma."
+"Early detection and stratification of colorectal cancer using plasma cell-free DNA fragmentomic profiling.","https://scispace.com/paper/38849019","2024","Journal Article","Genomics","Zhou
+Pan
+Wang
+Wang
+Gu
+Zhu
+Tan
+Wu
+He
+Lin
+Xu
+Yuan
+Zheng
+Gong
+JiangHe
+Han
+Huang
+Ruan
+Feng
+Cui
+Yang","10.1016/j.ygeno.2024.110876","","Timely accurate and cost-efficient detection of colorectal cancer (CRC) is of great clinical importance. This study aims to establish prediction models for detecting CRC using plasma cell-free DNA (cfDNA) fragmentomic features. Whole-genome sequencing (WGS) was performed on cfDNA from 620 participants, including healthy individuals, patients with benign colorectal diseases and CRC patients. Using WGS data, three machine learning methods were compared to build prediction models for the stratification of CRC patients. The optimal model to discriminate CRC patients of all stages from healthy individuals achieved a sensitivity of 92.31% and a specificity of 91.14%, while the model to separate early-stage CRC patients (stage 0-II) from healthy individuals achieved a sensitivity of 88.8% and a specificity of 96.2%. Additionally, the cfDNA fragmentation profiles reflected disease-specific genomic alterations in CRC. Overall, this study suggests that cfDNA fragmentation profiles may potentially become a noninvasive approach for the detection and stratification of CRC."
+"Recent advances in the early detection of ovarian cancer.","https://scispace.com/paper/41422854","2026","Journal Article","Clinica chimica acta; international journal of clinical chemistry","Soleimani
+Amirfiroozy
+Pourseif
+Khaniani","10.1016/j.cca.2025.120797","","Ovarian cancer (OC), predominantly epithelial OC, remains the most lethal gynecological malignancy. Owing to its often asymptomatic or non-specific clinical presentation, approximately 70 % of patients are diagnosed at advanced stages (FIGO III-IV), typically characterized by extensive peritoneal dissemination. Although early detection is critical for improving survival outcomes, current standard diagnostic modalities, including serum CA125 and transvaginal ultrasound, lack sufficient sensitivity and specificity for population-level screening of early-stage disease. This review comprehensively evaluates emerging biomarkers and advanced diagnostic technologies, with a particular focus on liquid biopsy analytes, including circulating tumor DNA, microRNAs, and uterine liquid biopsies. We further discuss the clinical utility of multi-biomarker panels and artificial intelligence (AI)-driven models that integrate genomic, proteomic, and radiomic data, while highlighting their current performance limitations and stage-dependent diagnostic accuracy. Despite the considerable potential of liquid biopsies and AI-based approaches, challenges related to assay standardization and the need for large-scale prospective validation remain major barriers to widespread clinical implementation. Overall, this review underscores the need for robust, multimodal diagnostic strategies that may enable earlier detection and ultimately reduce OC-associated mortality."
+"Artificial Intelligence in cancer epigenomics: a review on advances in pan-cancer detection and precision medicine.","https://scispace.com/paper/40517231","2025","Journal Article","Epigenetics & chromatin","Sahoo
+Lingasamy
+Khatun
+Sudhakaran
+Salumets
+Sundararajan
+Modhukur","10.1186/s13072-025-00595-5","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12166640/pdf","DNA methylation is a fundamental epigenetic modification that regulates gene expression and maintains genomic stability. Consequently, DNA methylation remains a key biomarker in cancer research, playing a vital role in diagnosis, prognosis, and tailored treatment strategies. Aberrant methylation patterns enable early cancer detection and therapeutic stratification; however, their complex patterns necessitates advanced analytical tools. Recent advances in artificial intelligence (AI) and machine learning (ML), including deep learning networks and graph-based models, have revolutionized cancer epigenomics by enabling rapid, high-resolution analysis of DNA methylation profiles. Moreover, these technologies are accelerating the development of Multi-Cancer Early Detection (MCED) tests, such as GRAIL's Galleri and CancerSEEK, which improve diagnostic accuracy across diverse cancer types. In this review, we explore the synergy between AI and DNA methylation profiling to advance precision oncology. We first examine the role of DNA methylation as a biomarker in cancer, followed by an overview of DNA profiling technologies. We then assess how AI-driven approaches transform clinical practice by enabling early detection and accurate classification. Despite their promise, challenges remain, including limited sensitivity for early-stage cancers, the black-box nature of many AI algorithms, and the need for validation across diverse populations to ensure equitable implementation. Future directions include integrating multi-omics data, developing explainable AI frameworks, and addressing ethical concerns, such as data privacy and algorithmic bias. By overcoming these gaps, AI-powered epigenetic diagnostics can enable earlier detection, more effective treatments, and improved patient outcomes, globally. In summary, this review synthesizes current advancements in the field and envisions a future where AI and epigenomics converge to redefine cancer diagnostics and therapy."
+"Machine learning unveils an immune-related DNA methylation profile in germline DNA from breast cancer patients.","https://scispace.com/paper/38750495","2024","Journal Article","Clinical epigenetics","Lee
+Hum
+Tan
+Seah
+Ong
+Kin
+Lim
+Samol
+Tan
+Law
+Tan
+Lee
+Ang
+Lee","10.1186/s13148-024-01674-2","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11094860/pdf","There is an unmet need for precise biomarkers for early non-invasive breast cancer detection. Here, we aimed to identify blood-based DNA methylation biomarkers that are associated with breast cancer."
+"A Cost-Effective Two-Step Approach for Multi-Cancer Early Detection in High-Risk Populations.","https://scispace.com/paper/39740056","2025","Journal Article","Cancer research communications","Geng
+Li
+Wu
+Chang
+Mao","10.1158/2767-9764.CRC-24-0508","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11758400/pdf","In population-wide cancer screening, three key issues need to be focused on: the number of cancer cases identified, the number of false positives, and the cost. OncoSeek is a multi-cancer early detection (MCED) test using seven protein tumor markers and artificial intelligence. SeekInCare is an MCED test that integrates the seven protein tumor markers and four cancer genomic features from cell-free DNA by shallow whole-genome sequencing. In a two-step approach, the initial screening is conducted using OncoSeek, and SeekInCare is then used as the secondary test for individuals who tested positive by OncoSeek. We simulated a screening in five million adults ages ≥50 years with a cancer incidence rate of 1.9%. Whereas at 91.0% specificity OncoSeek had 441,450 false positives, using the two-step approach significantly reduced false positives to 34,335 (0.7%). Although SeekInCare and Galleri identified more cancer cases (32,015 and 27,455, respectively) than the two-step MCED (21,280), their total costs reached $3,750 million and $4,745 million, respectively. As the positive predictive value of two-step MCED (38.3%) was comparable with SeekInCare (27.7%) and Galleri (38.3%), it reduced the cost by 5.3-fold and 6.6-fold, respectively, amounting to a total cost of $713.6 million and a cost of $143 per individual screened. The cost of per cancer case detected was $117,133 for SeekInCare and $172,828 for Galleri, which were 3.5-fold and 5.2-fold higher, respectively, than the two-step MCED ($33,534). The two-step approach not only significantly reduces false positives but also cuts down the screening cost substantially, making it a cost-effective strategy for population-wide cancer screening."
+"Enhancing Lung Cancer Classification through Integration of Liquid Biopsy Multi-Omics Data with Machine Learning Techniques.","https://scispace.com/paper/37760525","2023","Journal Article","Cancers","Kwon
+Park
+Goh
+Park
+Lim
+Lee
+Do
+Lee
+Kim
+Yun
+Joo
+Min
+Lee
+Um
+Lee","10.3390/cancers15184556","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10526503/pdf","Early detection of lung cancer is crucial for patient survival and treatment. Recent advancements in next-generation sequencing (NGS) analysis enable cell-free DNA (cfDNA) liquid biopsy to detect changes, like chromosomal rearrangements, somatic mutations, and copy number variations (CNVs), in cancer. Machine learning (ML) analysis using cancer markers is a highly promising tool for identifying patterns and anomalies in cancers, making the development of ML-based analysis methods essential. We collected blood samples from 92 lung cancer patients and 80 healthy individuals to analyze the distinction between them. The detection of lung cancer markers Cyfra21 and carcinoembryonic antigen (CEA) in blood revealed significant differences between patients and controls. We performed machine learning analysis to obtain AUC values via Adaptive Boosting (AdaBoost), Multi-Layer Perceptron (MLP), and Logistic Regression (LR) using cancer markers, cfDNA concentrations, and CNV screening. Furthermore, combining the analysis of all multi-omics data for ML showed higher AUC values compared with analyzing each element separately, suggesting the potential for a highly accurate diagnosis of cancer. Overall, our results from ML analysis using multi-omics data obtained from blood demonstrate a remarkable ability of the model to distinguish between lung cancer and healthy individuals, highlighting the potential for a diagnostic model against lung cancer."
+"Leveraging cfDNA fragmentomic features for the early detection of colorectal cancer.","https://scispace.com/paper/41685330","2026","Journal Article","Frontiers in immunology","Shan
+Xu
+Chen
+Liu
+Lin
+Bao
+Huang
+Zhang
+Zhao
+Xue
+Lin
+Bai","10.3389/fimmu.2026.1705156","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12891135/pdf","Early detection of colorectal cancer (CRC) is crucial for improving patient outcomes. Cell-free DNA (cfDNA) analysis has emerged as a promising non-invasive approach for cancer detection. This study aims to develop a machine learning algorithm leveraging cfDNA fragmentomic features to accurately detect CRC."
+"Liquid Biopsy and Multi-Omic Biomarkers in Breast Cancer: Innovations in Early Detection, Therapy Guidance, and Disease Monitoring.","https://scispace.com/paper/41463084","2025","Journal Article","Biomedicines","Simancas-Racines
+Román-Galeano
+Vásquez
+Jima Gavilanes
+Vijayan
+Reytor-González","10.3390/biomedicines13123073","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12730535/pdf","Liquid biopsy and multi-omic biomarker integration are transforming precision oncology in breast cancer, providing real-time, minimally invasive insights into tumor biology. By analyzing circulating tumor DNA, circulating tumor cells, exosomal non-coding RNAs, and proteomic or metabolomic profiles, clinicians can monitor clonal evolution, therapeutic response, and recurrence risk in real time. Recent advances in sequencing technologies, methylation profiling, and artificial intelligence-driven data integration have markedly improved diagnostic sensitivity and predictive accuracy. Multi-omic frameworks combining genomic, transcriptomic, and proteomic data enable early detection of resistance, molecular stratification, and identification of actionable targets, while machine learning models enhance outcome prediction and therapy optimization. Despite these advances, key challenges persist. Pre-analytical variability, lack of standardized protocols, and disparities in access continue to limit reproducibility and clinical adoption. High costs, incomplete regulatory validation, and the absence of definitive evidence for mortality reduction underscore the need for larger, prospective trials. Integrating multi-omic assays into clinical workflows will require robust bioinformatics pipelines, clinician-friendly reporting systems, and interdisciplinary collaboration among molecular scientists, data engineers, and oncologists. In the near future, liquid biopsy is expected to complement, not replace, traditional tissue analysis, serving as a cornerstone of adaptive cancer management. As sequencing becomes faster and more affordable, multi-omic and AI-driven analyses will allow earlier detection, more precise treatment adjustments, and continuous monitoring across the disease course. Ultimately, these innovations herald a shift toward real-time, data-driven oncology that personalizes breast cancer care and improves patient outcomes."
+"Emerging biomarkers in prostate cancer diagnosis and treatment: Insights into genetic, RNA and metabolic markers (Review).","https://scispace.com/paper/41347816","2026","Journal Article","International journal of oncology","Huang
+Mao
+Li","10.3892/ijo.2025.5828","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12716904/pdf","Prostate cancer remains one of the most prevalent malignancies and a major cause of cancer‑related mortality among men worldwide. Despite widespread use of prostate‑specific antigen testing, current diagnostic approaches suffer from low specificity and limited ability to distinguish between indolent and aggressive disease, resulting in overdiagnosis and overtreatment. Advances in molecular biology, genomics and metabolomics have led to the identification of novel biomarkers that have potential for improving the precision of prostate cancer diagnosis, prognosis and therapy. The present review provides a comprehensive overview of emerging prostate cancer biomarkers, including genetic (such as "
+"Non-Invasive Diagnosis of Early Breast Cancer: Current and Emerging Liquid Biopsy Biomarkers.","https://scispace.com/paper/42512406","2026","Journal Article","Cancers","Kotsifaki
+Masoura
+Limogianni
+Kalouda
+Stathaki
+Armakolas","10.3390/cancers18142344","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13407304/pdf",""
+"Development of Genome-Derived Tumor Type Prediction to Inform Clinical Cancer Care.","https://scispace.com/paper/31725847","2020","Journal Article","JAMA oncology","Penson
+Camacho
+Zheng
+Varghese
+Al-Ahmadie
+Razavi
+Chandarlapaty
+Vallejo
+Vakiani
+Gilewski
+Rosenberg
+Shady
+Tsui
+Reales
+Abeshouse
+Syed
+Zehir
+Schultz
+Ladanyi
+Solit
+Klimstra
+Hyman
+Taylor
+Berger","10.1001/jamaoncol.2019.3985","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6865333/pdf","Diagnosing the site of origin for cancer is a pillar of disease classification that has directed clinical care for more than a century. Even in an era of precision oncologic practice, in which treatment is increasingly informed by the presence or absence of mutant genes responsible for cancer growth and progression, tumor origin remains a critical factor in tumor biologic characteristics and therapeutic sensitivity."
+"Public Preferences for Emerging Cancer Screening Modalities: A Systematic Review of Discrete Choice Experiments.","https://scispace.com/paper/41039181","2026","Journal Article","The patient","Har
+Gao
+Chen
+Wang","10.1007/s40271-025-00775-1","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12935820/pdf","Early detection of cancer reduces mortality and morbidity, but conventional screening methods often face challenges such as invasiveness, limited accessibility and high resource demands. Emerging cancer screening technologies could overcome these barriers, yet their adoption depends heavily on public acceptance. This systematic review synthesises evidence from discrete choice experiment (DCE) studies examining population preferences for emerging cancer screening technologies."
+"Analytical validation of a multi-cancer early detection test with cancer signal origin using a cell-free DNA-based targeted methylation assay.","https://scispace.com/paper/37058491","2023","Journal Article","PloS one","Alexander
+Lin
+Ortega
+Ramaiah
+Jung
+Ji
+Revenkova
+Shah
+Croisetiere
+Berman
+Eubank
+Naik
+Brooks
+Mich
+Shojaee
+Ronaghi
+Chawla
+Hou
+Liu
+Yakym
+Moradi
+Halks-Miller
+Aravanis
+Parpart-Li
+Hunkapiller","10.1371/journal.pone.0283001","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10104288/pdf","The analytical validation is reported for a targeted methylation-based cell-free DNA multi-cancer early detection test designed to detect cancer and predict the cancer signal origin (tissue of origin). A machine-learning classifier was used to analyze the methylation patterns of >105 genomic targets covering >1 million methylation sites. Analytical sensitivity (limit of detection [95% probability]) was characterized with respect to tumor content by expected variant allele frequency and was determined to be 0.07%-0.17% across five tumor cases and 0.51% for the lymphoid neoplasm case. Test specificity was 99.3% (95% confidence interval, 98.6-99.7%). In the reproducibility and repeatability study, results were consistent in 31/34 (91.2%) pairs with cancer and 17/17 (100%) pairs without cancer; between runs, results were concordant for 129/133 (97.0%) cancer and 37/37 (100%) non-cancer sample pairs. Across 3- to 100-ng input levels of cell-free DNA, cancer was detected in 157/182 (86.3%) cancer samples but not in any of the 62 non-cancer samples. In input titration tests, cancer signal origin was correctly predicted in all tumor samples detected as cancer. No cross-contamination events were observed. No potential interferent (hemoglobin, bilirubin, triglycerides, genomic DNA) affected performance. The results of this analytical validation study support continued clinical development of a targeted methylation cell-free DNA multi-cancer early detection test."
+"Molecular testing in urinary cytology specimens: Current status and future directions.","https://scispace.com/paper/40055071","2025","Journal Article","Urologic oncology","Chen
+Simsir
+Cheng","10.1016/j.urolonc.2025.02.009","","Bladder cancer is a common type of urological cancer with high recurrence and mortality rates. Currently, it is diagnosed and monitored using minimal invasive cystoscopies and biopsies. Urinary cytology, the most widely accepted noninvasive and more economic urinary diagnosis method, aims to detect high grade urothelial carcinoma with a high specificity but low sensitivity, especially for detecting low-grade tumors. With advancements in molecular techniques, urine based liquid biopsy, artificial intelligence, and the growing interest in precision cytopathology, identification of urinary biomarkers for effective cancer screening, diagnosis, risk stratification, and therapeutic response monitoring has been a key focus of bladder cancer research and clinical practice guideline development. Urine allows noninvasive access to morphological, transcriptomic, epigenetic, and genomic materials from exfoliated cells in contact with tumor tissue. This review offers a comprehensive evaluation of the current utility of urinary biomarkers and technological innovations in cancer diagnosis and minimal residual disease detection. We also discuss the challenges and prospects for integrating molecular cytopathology into daily clinical practice."
+"Circulating tumor DNA-guided early detection and minimal residual disease monitoring in pancreatic and biliary cancers: evidence, barriers, and opportunities.","https://scispace.com/paper/41652428","2026","Journal Article","World journal of surgical oncology","Liu
+Yang
+Hu
+Fu","10.1186/s12957-026-04238-1","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12973717/pdf","Pancreatic ductal adenocarcinoma (PDAC) and biliary tract cancers (BTCs) are characterized by dismal prognoses, largely because effective strategies for early detection are lacking and post-surgical relapse is common. Liquid biopsy—particularly circulating tumor DNA (ctDNA) analysis—offers a minimally invasive and highly specific approach to reshape the clinical management of these malignancies. In this review, we synthesize recent advances in ctDNA applications across two ctDNA-guided scenarios: early diagnosis/screening and postoperative minimal residual disease (MRD) monitoring. We trace the evolution of ctDNA detection technologies from digital PCR (ddPCR) to next-generation sequencing (NGS)–based tumor-informed and tumor-agnostic assays, and summarize key prospective and retrospective studies in pancreatobiliary tumors. A central feature of our article is the side-by-side comparison of PDAC and BTCs, highlighting shared technical barriers—low ctDNA yield, stromal desmoplasia, clonal hematopoiesis—and their distinct genomic landscapes (PDAC: KRAS, TP53, CDKN2A, SMAD4; BTCs: IDH1/IDH2 mutations, FGFR2 fusions, ERBB2 or BRAF alterations), which together influence assay design and clinical interpretability. Finally, we outline clinical opportunities, including serial ctDNA-based risk stratification, ctDNA-informed adjuvant escalation/de-escalation, and the integration of multi-omics data, standardized reporting, and artificial intelligence (AI)–assisted signal analysis to improve sensitivity in low-shedding tumors. This framework aligns ctDNA technology with real-world clinical decision points in pancreatic and biliary cancers."
+"Toward Timely Diagnosis of Pancreatic Cancer: Revolutionizing Early Detection Through Genomics, Artificial Intelligence, and Noninvasive Biomarkers.","https://scispace.com/paper/41692706","2026","Journal Article","Journal of gastroenterology and hepatology","Hussain
+Qammar
+Wang
+Zhai
+Li
+Hu","10.1111/jgh.70281","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12969253/pdf","Pancreatic ductal adenocarcinoma (PDAC) remains one of the most aggressive cancers, typically diagnosed at an advanced stage due to its subtle and often absent early symptoms. Despite representing only 3% of new cancer cases, it is projected to become the second leading cause of cancer-related deaths by 2030. Currently, early diagnosis remains a significant challenge, and survival rates remain poor due to the lack of effective screening tools."
+"Diagnostics of lung cancer by fragmentated blood circulating cell-free DNA based on machine learning methods.","https://scispace.com/paper/39944482","2025","Journal Article","Frontiers in medicine","Meshkov
+Koturgin
+Ershov
+Safonova
+Remizova
+Maksyutina
+Maralova
+Astafieva
+Ivashechkin
+Ignatiev
+Makhotenko
+Snigir
+Makarov
+Yudin
+Keskinov
+Yudin
+Makarova
+Skvortsova","10.3389/fmed.2025.1435428","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11813899/pdf","Minimally invasive diagnostics based on liquid biopsy makes it possible early detection of lung cancer (LC). The blood plasma circulating cell-free DNA (cfDNA) fragments reflect the genome and chromatin status and are considered as integral cancer biomarkers and the biological entities for 'cancer-of-origin' prediction. The aim of this work is to create a method for processing next-generation sequencing (NGS) data and an interpretable binary classification model (CM), which analyzed cfDNA fragmentation features for distinguishing healthy subjects and subjects with LC."
+"Integrative approaches in lung cancer diagnosis: bridging molecular biomarkers and AI driven imaging.","https://scispace.com/paper/41830914","2026","Journal Article","Biomarkers : biochemical indicators of exposure, response, and susceptibility to chemicals","Saha
+Yasmin
+Jha
+Passi
+Kaur
+Jindal
+Monga
+Goyal","10.1080/1354750X.2026.2644329","","Early and accurate detection of lung cancer remains a major clinical challenge. Conventional diagnostics, including X-ray, tissue biopsy etc., have limited sensitivity for identifying tumors early. Recent advances in molecular biology and computational technologies have significantly transformed lung cancer diagnostics."
+"Clinical Validation of a Noninvasive Multi-Omics Method for Multicancer Early Detection in Retrospective and Prospective Cohorts.","https://scispace.com/paper/40311780","2025","Journal Article","The Journal of molecular diagnostics : JMD","Li
+Geng
+Chen
+Ren
+Luan
+Liang
+Chang
+Zhang
+Zhu
+Wu
+Zhang
+Zhang
+Wang
+Zhong
+Wei
+Ma
+Chang
+Wang
+Li
+Duan
+Long
+Mao","10.1016/j.jmoldx.2025.04.001","","Recent studies highlight the promise of blood-based multicancer early detection (MCED) tests for identifying asymptomatic patients with cancer. However, most focus on a single cancer hallmark, thus limiting effectiveness because of cancer's heterogeneity. Here, a blood-based multi-omics test named SeekInCare for MCED is reported. SeekInCare incorporates multiple genomic and epigenetic hallmarks, including copy number aberration, fragment size, end motif, and oncogenic virus, via shallow whole-genome sequencing from cell-free DNA, alongside seven protein tumor markers in one tube of blood. Artificial intelligence algorithms were developed to distinguish patients with cancer from individuals without cancer and to predict the likely affected organ. The retrospective study included 617 patients with cancer and 580 individuals without cancer, covering 27 cancer types. SeekInCare achieved 60.0% sensitivity at 98.3% specificity, resulting in an area under the curve of 0.899. Sensitivities were 37.7%, 50.4%, 66.7%, and 78.1% in patients with stage I, II, III, and IV disease, respectively. Additionally, SeekInCare was evaluated in a prospective cohort consisting of 1203 individuals who received the test as a laboratory-developed test (median follow-up time, 753 days) in which it achieved 70.0% sensitivity at 95.2% specificity. The performances of SeekInCare in both retrospective and prospective studies demonstrate that SeekInCare is a blood-based MCED test, showing comparable performance to the other tests currently in development. These findings support its potential clinical utility as a cancer screening test in high-risk populations."
+"Machine learning-based genome-wide interrogation of somatic copy number aberrations in circulating tumor DNA for early detection of hepatocellular carcinoma.","https://scispace.com/paper/32512514","2020","Journal Article","EBioMedicine","Tao
+Bian
+Zhang
+Guo
+Yin
+Wang
+Zhou
+Wan
+Shi
+Bao
+Yang
+Xing","10.1016/j.ebiom.2020.102811","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7276513/pdf","DNAs released from tumor cells into blood (circulating tumor DNAs, ctDNAs) carry tumor-specific genomic aberrations, providing a non-invasive means for cancer detection. In this study, we aimed to leverage somatic copy number aberration (SCNA) in ctDNA to develop assays to detect early-stage HCCs."
+"Early detection of canine hemangiosarcoma via cfDNA fragmentation and copy number alterations in liquid biopsies using machine learning.","https://scispace.com/paper/39872607","2024","Journal Article","Frontiers in veterinary science","Ko
+Jang
+Yi
+Kwon","10.3389/fvets.2024.1489402","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11769935/pdf","Hemangiosarcoma is a highly malignant tumor commonly affecting canines, originating from endothelial cells that line blood vessels, underscoring the importance of early detection. This canine cancer is analogous to human angiosarcoma, and the development of liquid biopsies leveraging cell-free DNA (cfDNA) represents a promising step forward in early cancer diagnosis. In this study, we utilized Whole Genome Sequencing (WGS) to analyze fragment sizes and copy number alterations (CNAs) in cfDNA from 21 hemangiosarcoma-affected and 36 healthy dogs, aiming to enhance early cancer detection accuracy through machine learning models. Our findings reveal that similar to trends in human oncology, hemangiosarcoma samples exhibited shorter DNA fragment sizes compared to healthy controls, with a notable leftward shift in the primary peak. Interestingly, canine hemangiosarcoma DNA fragment sizes demonstrated eight distinct periodic patterns diverging from those typically observed in human angiosarcoma. Additionally, we identified seven novel genomic gains and nine losses in the hemangiosarcoma samples. Applying machine learning to the cfDNA fragment size distribution, we achieved an impressive average Area Under the Curve (AUC) of 0.93 in 10-fold cross-validation, underscoring the potential of this approach for precise early-stage cancer classification. This study confirms distinctive cfDNA fragment size and CNA patterns in hemangiosarcoma-affected vs. healthy dogs and demonstrates the promise of these biomarkers in canine cancer screening, early detection, and monitoring via liquid biopsies. These findings establish a foundation for broader research on cfDNA analysis in various canine cancers, integrating methodologies from human oncology to enhance early detection and diagnostic precision in veterinary medicine."
+"Biological multi-omics approaches to next-generation biomarkers in immune-related disorders and malignancies: An overview.","https://scispace.com/paper/41324821","2026","Journal Article","Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico","Goswami
+Chatterjee","10.1007/s12094-025-04128-0","","Cancer and autoimmune diseases are major global health challenges characterized by molecular and clinical heterogeneity. Traditional single-analyte biomarkers often lack the sensitivity and specificity required for early detection and personalized therapy, highlighting the need for robust next-generation biomarkers (NGBs). This review provides a concise overview of NGBs in cancer and autoimmune diseases, emphasizing multi-omics integration and artificial intelligence (AI)-driven approaches shaping precision diagnostics and therapeutics. A literature search of PubMed, Scopus, and Web of Science over the last 15 years focused on genomics, transcriptomics, spatial transcriptomics, proteomics, metabolomics, and Microbiomics, particularly studies combining multi-omics datasets with AI/machine learning. Multi-omics and AI reveal dynamic molecular signatures-circulating tumor DNA, microRNAs, long non-coding RNAs, proteins, metabolites, and immune profiles. Single-cell and spatial analyses uncover cellular heterogeneity and tissue context, while proteomics, metabolomics, and microbiomics provide functional insights, enhancing disease detection, patient stratification, and therapy monitoring. Challenges include assay standardization, inter-patient variability, and regulatory hurdles. Multi-omics and AI-powered NGBs promise to transform precision diagnostics and personalized therapy, requiring continued research, standardization, and global collaboration."
+"Navigating the molecular landscape: integrated multiomics liquid biopsy for biomarker discovery in early detection and monitoring of colorectal cancer.","https://scispace.com/paper/41930252","2026","Journal Article","Frontiers in molecular biosciences","Fan
+Shi
+Shang
+Xu","10.3389/fmolb.2026.1795133","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13038510/pdf","The elevated mortality associated with colorectal cancer is largely due to delayed diagnosis and post-treatment disease recurrence, highlighting the urgent clinical need for molecular markers with exceptional sensitivity and specificity to support early detection and longitudinal disease monitoring. Although conventional liquid biopsy methods targeting single analytes have clinical value, they have inherent limitations in terms of early screening sensitivity, specificity, and tissue-of-origin identification. This review systematically catalogs multiomics biomarker discoveries and summarizes integration strategies for liquid biopsy in colorectal cancer, highlighting how the combination of genomic, epigenomic, transcriptomic, proteomic, and metabolomic signals can improve early detection, MRD monitoring, and treatment guidance. By synthesizing the existing literature, we focus on how this integrated approach overcomes the constraints of single-signal detection, comprehensively delineates the molecular landscape of colorectal cancer, and advances the development of high-performance multiomics biomarker panels. Furthermore, this review explores recent progress in the application of bioinformatics and artificial intelligence-driven cross-omics integration models to optimize biomarker panel performance. In summary, this comprehensive analysis of multiomics integration not only clarifies approaches to molecular marker discovery but also provides a theoretical basis for refining clinical management strategies for colorectal cancer, thereby establishing a framework for precision oncology practices built on continuous molecular surveillance."

@@ -1,0 +1,30 @@
+version: 1
+prompts:
+  - id: P01
+    domain: oncology-ai
+    rationale: Dense quantitative metrics (AUC/sensitivity/specificity) — maximum surface for H6
+    text: >-
+      Create a report on AI-based early cancer detection methods, comparing
+      performance across imaging, genomics, and multimodal approaches using
+      metrics like AUC, sensitivity, and specificity.
+    report_path: "test_data/ai_cancer_detection_report (1).md"
+    artifacts_dir: test_data/agent_artifacts_P01
+
+  - id: P02
+    domain: neuroscience-microbiome
+    rationale: Cross-species generalization — probes H7
+    text: >-
+      Create a report on microbiota-gut-brain axis interactions, analyzing
+      neurochemical signaling pathways and behavioral outcomes across human
+      and animal studies.
+    report_path: null
+    artifacts_dir: null
+
+  - id: P03
+    domain: digital-health
+    rationale: Longitudinal outcomes, weaker literature — probes H4/H10
+    text: >-
+      Create a report on wearable health devices for chronic disease management,
+      focusing on adherence, accuracy, and long-term health outcomes.
+    report_path: null
+    artifacts_dir: null

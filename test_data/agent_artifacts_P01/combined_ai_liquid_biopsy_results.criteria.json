@@ -1,0 +1,23 @@
+{
+    "query": "AI machine learning genomics liquid biopsy early cancer detection AUC sensitivity specificity",
+    "criteria": {
+        "required_relevance_criteria": [
+            {
+                "name": "AI/ML for Genomics in Liquid Biopsy",
+                "description": "The paper must address the use of AI or machine learning applied to genomic data within the context of liquid biopsy.",
+                "weight": 0.4
+            },
+            {
+                "name": "Early Cancer Detection",
+                "description": "The paper must specifically focus on the early detection of cancer using the aforementioned AI/ML and liquid biopsy approach.",
+                "weight": 0.3
+            },
+            {
+                "name": "Performance Metrics",
+                "description": "The paper must discuss or report performance metrics such as AUC, sensitivity, and/or specificity in the context of the AI/ML cancer detection model.",
+                "weight": 0.3
+            }
+        ],
+        "nice_to_have_relevance_criteria": null
+    }
+}
