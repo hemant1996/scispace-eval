@@ -14,14 +14,32 @@ Judge `gpt-5`, extraction and screening `gpt-5-mini`, all responses cached on di
 
 ## The headline, stated honestly
 
-**I cannot give you a single trustworthy hallucination rate from one report, and I
-think claiming one would be the wrong output for this exercise.** What I can give you
-is a set of findings sorted by how much confidence each deserves.
+**"Hallucination rate" is the wrong name for what a citation-grounding eval measures,
+and reporting one number was making the results actively misleading.** The harness now
+reports three separate things, because they differ by more than an order of magnitude:
 
-The pipeline reports **60.6% – 80.2%** as a bounded interval. That number is real in
-the sense that it is what the harness computes, and I would not put it in front of
-your team without the four paragraphs that follow it. Sections 1 and 2 below are the
-findings I would defend in a design review. Section 3 is the number I would not.
+| | Rate | What it means |
+|---|---|---|
+| **Fabrication** | **4.2%** | The report states something its cited source denies. Includes 0% fabricated references. |
+| **Citation integrity** | **16.4%** misattributed · 26.6% uncited | The paper is real but wrong, or absent. The claim may still be true. |
+| **Verification coverage** | **55.3% – 73.5%** unverified | We could not confirm the claim from a ~1,400-character abstract. **Not an error count.** |
+
+An earlier version of this harness collapsed all of that into a single
+"hallucination rate: 60.6% – 80.2%". That number invited exactly one reading — *the
+agent invents most of its content* — and that reading is false. Direct contradictions
+run at 4.2%, not 60%. The 55–73% is a ceiling on what remains **unchecked**, dominated
+by the fact that a figure in a paper's results table does not appear in its abstract.
+
+Two changes produced the numbers above, both prompted by trying to explain the original
+result and finding I could not defend it:
+
+1. **The unit is now the claim, not the (claim × citation) pair.** A sentence citing
+   four papers asserts they *collectively* support it; scoring each citation separately
+   punished one assertion up to four times. Worth 13 points on its own.
+2. **"Unverified" and "contradicted" are now separate metrics** rather than summed.
+
+Sections 1 and 2 below are findings I would defend in a design review. Section 3 is the
+number I would still not quote as a single figure.
 
 ---
 
@@ -126,9 +144,22 @@ tractable to fix.
 
 ## 3. The number I would not defend, and why
 
-The pipeline reports a **60.6% – 80.2%** hallucination interval, with claim support at
-18.3% and ALCE citation precision at 24.4%. I do not believe the true rate is that high,
-for three documented reasons.
+The harness reports **55.3% – 73.5%** unverified, with ALCE citation precision at 26.5%
+(judge `gpt-5`; the `gpt-4.1` run gives 37.7% – 57.1% and 42.9%). Even under the corrected
+name and unit, I would not quote a point estimate, for three documented reasons.
+
+### 3.0 What the 499 cited claims actually resolve to
+
+| Outcome | n | Share | Meaning |
+|---|---|---|---|
+| VERIFIED | 214 | 42.9% | a cited source states the claim |
+| UNVERIFIED | 103 | 20.6% | on-topic sources, none state it |
+| NO_EVIDENCE | 97 | 19.4% | no usable evidence obtainable |
+| MISATTRIBUTED | 82 | 16.4% | every citation is on a different subject |
+| CONTRADICTED | 3 | 0.6% | a cited source states the opposite |
+
+The two buckets that indict the report are MISATTRIBUTED and CONTRADICTED. UNVERIFIED
+and NO_EVIDENCE together (40%) are dominated by our own evidence ceiling.
 
 ### 3.1 A large share of "unsupported" claims are editorial, not factual
 
@@ -165,12 +196,14 @@ measured rather than argued.
 Run `002-P01` re-judged the **identical claims against the identical evidence**, changing
 only the judge model. Nothing about the report differed. Results:
 
-| Run | Judge | Hallucination interval |
-|---|---|---|
-| `001-P01` | `gpt-5` | 60.6% – 80.2% |
-| `002-P01` | `gpt-4.1` | 45.4% – 66.4% |
+| Run | Judge | Unverified | Citation precision |
+|---|---|---|---|
+| `001-P01` | `gpt-5` | 55.3% – 73.5% | 26.5% |
+| `002-P01` | `gpt-4.1` | 37.7% – 57.1% | 42.9% |
 
-**The lower bound moves 15.2 points on judge choice alone.**
+**The lower bound moves 17.6 points, and citation precision 16 points, on judge choice
+alone.** Note what does *not* move: fabricated references (0% in both) and misattribution
+(16.4% in both).
 
 Agreement over 921 paired verdicts:
 
@@ -289,10 +322,10 @@ for the same reason.
 
 ## Runs
 
-| Run | Judge | Claims | Judged | Fabricated refs | Hallucination |
-|---|---|---|---|---|---|
-| `001-P01` | `gpt-5` | 700 | 743 | 0.0% | 60.6% – 80.2% |
-| `002-P01` | `gpt-4.1` | 700 | 743 | 0.0% | 45.4% – 66.4% |
+| Run | Judge | Cited claims | Fabricated refs | Contradiction | Misattribution | Unverified |
+|---|---|---|---|---|---|---|
+| `001-P01` | `gpt-5` | 499 | 0.0% | 4.2% | 16.4% | 55.3% – 73.5% |
+| `002-P01` | `gpt-4.1` | 499 | 0.0% | 3.8% | 16.4% | 37.7% – 57.1% |
 
 Both frozen under `runs/` with full provenance — git SHA, per-stage model, input file
 hash, thresholds. Browse them, drill into any claim, and see the judge-reliability

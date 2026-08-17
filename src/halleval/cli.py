@@ -130,8 +130,10 @@ def run_stage(stage: str, report_id: str, settings, llm, workers: int = 8) -> No
             print(f"   corpus: {corpus} retrieved, {extracted} extracted "
                   f"({extracted / corpus:.0%})")
         sc = score(report_id, claims, sources, verdicts, settings, corpus, extracted)
-        print(f"   hallucination rate: {sc.hallucination_rate_lenient:.1%} – "
-              f"{sc.hallucination_rate_strict:.1%}")
+        print(f"   direct contradiction: {sc.direct_contradiction_rate:.1%}  |  "
+              f"misattribution: {sc.misattribution_rate:.1%}  |  unverified: "
+              f"{sc.unverified_citation_rate_lenient:.1%}–"
+              f"{sc.unverified_citation_rate_strict:.1%}")
         _write(_path(settings, "S6", report_id), sc.model_dump(mode="json"))
 
     elif stage == "S7":
@@ -145,10 +147,54 @@ def run_stage(stage: str, report_id: str, settings, llm, workers: int = 8) -> No
         print(f"  wrote {out.relative_to(ROOT)}")
 
 
+def rescore(run_id: str | None, settings) -> int:
+    """Recompute S6/S7 inside frozen runs from their own S2/S3/S5.
+
+    Verdicts are source data and never change. The scorecard is derived, so when a
+    metric definition changes every run can be rescored without re-judging — which
+    is the only way two runs stay comparable across a definition change.
+    """
+    from .runs import RunManifest, list_runs
+    from .s2b_link_table import corpus_stats as _cs
+
+    targets = [m.run_id for m in list_runs()] if not run_id else [run_id]
+    for rid in targets:
+        d = ROOT / "runs" / rid
+        man = RunManifest.model_validate_json((d / "manifest.json").read_text())
+        claims = [Claim.model_validate(x) for x in json.loads((d / "S3.json").read_text())]
+        sources = [ResolvedSource.model_validate(x)
+                   for x in json.loads((d / "S2.json").read_text())]
+        verdicts = [ClaimVerdict.model_validate(x)
+                    for x in json.loads((d / "S5.json").read_text())]
+        corpus = extracted = None
+        if man.artifacts_dir:
+            st = _cs(ROOT / man.artifacts_dir)
+            corpus, extracted = st.retrieved, st.extracted
+        sc = score(man.report_id, claims, sources, verdicts, settings, corpus, extracted)
+        (d / "S6.json").write_text(json.dumps(sc.model_dump(mode="json"), indent=2))
+        (d / "scorecard.md").write_text(render_markdown(sc, claims, verdicts, sources))
+
+        man.unverified_lenient = sc.unverified_citation_rate_lenient
+        man.unverified_strict = sc.unverified_citation_rate_strict
+        man.direct_contradiction_rate = sc.direct_contradiction_rate
+        man.misattribution_rate = sc.misattribution_rate
+        man.fabricated_reference_rate = sc.fabricated_reference_rate
+        man.citation_precision = sc.citation_precision
+        man.uncited_assertion_rate = sc.uncited_assertion_rate
+        (d / "manifest.json").write_text(man.model_dump_json(indent=2))
+        print(f"{rid}: contra={sc.direct_contradiction_rate:.1%} "
+              f"misattr={sc.misattribution_rate:.1%} "
+              f"unverified={sc.unverified_citation_rate_lenient:.1%}–"
+              f"{sc.unverified_citation_rate_strict:.1%} "
+              f"precision={sc.citation_precision:.1%}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="halleval")
-    ap.add_argument("command", choices=["run", "validate", "snapshot", "runs"])
-    ap.add_argument("--report-id", help="e.g. P01; not needed for `runs`")
+    ap.add_argument("command", choices=["run", "validate", "snapshot", "runs", "rescore"])
+    ap.add_argument("--report-id", help="e.g. P01; not needed for `runs`/`rescore`")
+    ap.add_argument("--run-id", help="target run for `rescore`")
     ap.add_argument("--stage", help="single stage, e.g. S2")
     ap.add_argument("--all", action="store_true", help="run S1..S7")
     ap.add_argument("--workers", type=int, default=8)
@@ -158,6 +204,9 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     settings = load_settings()
+
+    if args.command == "rescore":
+        return rescore(args.run_id, settings)
 
     if args.command != "runs" and not args.report_id:
         raise SystemExit("--report-id is required for this command")
@@ -169,7 +218,7 @@ def main(argv=None) -> int:
             print("no runs yet — try: halleval run --report-id P01 --all")
         for m in runs:
             print(f"{m.run_id:14} {m.created_at[:16]}  {m.report_id}  judge={m.model_judge:12} "
-                  f"halluc={_fmt(m.hallucination_lenient)}-{_fmt(m.hallucination_strict)}  "
+                  f"unverified={_fmt(m.unverified_lenient)}-{_fmt(m.unverified_strict)}  contra={_fmt(m.direct_contradiction_rate)}  "
                   f"claims={m.n_claims}")
         return 0
 

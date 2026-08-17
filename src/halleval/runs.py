@@ -54,8 +54,10 @@ class RunManifest(BaseModel):
     n_references: int | None = None
     n_claims: int | None = None
     n_judged: int | None = None
-    hallucination_lenient: float | None = None
-    hallucination_strict: float | None = None
+    unverified_lenient: float | None = None
+    unverified_strict: float | None = None
+    direct_contradiction_rate: float | None = None
+    misattribution_rate: float | None = None
     fabricated_reference_rate: float | None = None
     citation_precision: float | None = None
     uncited_assertion_rate: float | None = None
@@ -141,8 +143,10 @@ def snapshot(report_id: str, settings: Settings, created_at: str,
         n_references=sc.get("n_references"),
         n_claims=sc.get("n_claims"),
         n_judged=n_judged,
-        hallucination_lenient=sc.get("hallucination_rate_lenient"),
-        hallucination_strict=sc.get("hallucination_rate_strict"),
+        unverified_lenient=sc.get("unverified_citation_rate_lenient"),
+        unverified_strict=sc.get("unverified_citation_rate_strict"),
+        direct_contradiction_rate=sc.get("direct_contradiction_rate"),
+        misattribution_rate=sc.get("misattribution_rate"),
         fabricated_reference_rate=sc.get("fabricated_reference_rate"),
         citation_precision=sc.get("citation_precision"),
         uncited_assertion_rate=sc.get("uncited_assertion_rate"),

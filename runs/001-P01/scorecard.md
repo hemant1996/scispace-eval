@@ -1,28 +1,62 @@
-# Hallucination Scorecard — P01
+# Citation-Grounding Scorecard — P01
 
-51 references · 700 atomic claims (680 check-worthy)
+51 references · 700 atomic claims (680 check-worthy) · scored per **claim**
 
-## Headline
+## How to read this
 
-**Hallucination rate: 60.6% – 80.2%**
+The headline is deliberately split in three. Collapsing them into one
+"hallucination rate" conflates *the source says otherwise* with *we could not
+confirm this from a 1,400-character abstract*, and those differ by more than an
+order of magnitude.
 
-Reported as an interval, not a point. The lower bound counts only claims the
-cited source actively fails to support. The upper bound also counts claims whose
-evidence was too thin to judge. The interval's width measures our evidence
-coverage, not the agent's quality — a wide interval means *get more full text*,
-not *the agent is bad*.
+## Tier 1 — Fabrication signals
 
-## Metrics
+Positive evidence that the report states something untrue. This is what
+"hallucination" usually means.
 
-| Metric | Value | Carries judge error? |
+| Metric | Value | Judge error? |
 |---|---|---|
-| Fabricated reference rate | 0.0% | no |
-| Reference metadata error rate | 3.9% | no |
-| Uncited assertion rate | 26.6% | no |
+| Fabricated references | 0.0% | no |
+| Reference metadata errors | 3.9% | no |
+| Contradicted claims | 1.4% | yes |
+| Numeric distortion | 2.8% | yes |
+| **Direct contradiction (combined)** | **4.2%** | yes |
+
+## Tier 2 — Citation integrity
+
+The cited paper is real, but it is the wrong paper, or there is no paper at all.
+The claim may still be true; the *sourcing* is not.
+
+| Metric | Value | Judge error? |
+|---|---|---|
+| Citation misattribution | 16.4% | yes |
+| Uncited assertions | 26.6% | no |
 | Citation precision (ALCE) | 26.5% | yes |
 | Citation recall (ALCE) | 19.4% | yes |
-| Claim support rate | 19.8% | yes |
-| Contradiction rate | 1.3% | yes |
+
+## Tier 3 — Verification coverage
+
+**Unverified citation rate: 55.3% – 73.5%**
+
+**This is not a fabrication measure.** It is the share of cited claims we could
+not confirm from the evidence available — overwhelmingly abstracts. A claim whose
+supporting number sits in the paper's results table, not its abstract, lands here
+despite being correct and correctly cited. Read it as a ceiling on what remains
+unchecked, not a count of errors.
+
+Verified: 26.5% of cited claims.
+
+For contrast, scoring per (claim × citation) pair instead of per claim gives 60.6% — the same data, a unit that counts one assertion once per citation.
+
+## Claim outcomes
+
+| Outcome | Count |
+|---|---|
+| UNVERIFIED | 187 |
+| VERIFIED | 132 |
+| NO_EVIDENCE | 91 |
+| MISATTRIBUTED | 82 |
+| CONTRADICTED | 7 |
 
 ## By claim type
 
@@ -40,31 +74,6 @@ statements fail for different reasons and need different fixes.
 ## Corpus coverage
 
 The agent retrieved **357** papers but populated extraction cells for only **90** (25%) — exactly 30 per table, a cap that looks like a top-N truncation rather than a property of the papers.
-
-## Failures by category
-
-| ID | Category | Count |
-|---|---|---|
-| H3 | Citation misattribution | 122 |
-| H4 | Unsupported claim | 403 |
-| H5 | Contradicted claim | 2 |
-| H6 | Numeric distortion | 16 |
-| H7 | Overgeneralization | 47 |
-| H8 | Uncited assertion | 181 |
-| H10 | Unfaithful synthesis | 18 |
-
-## Evidence availability
-
-**ABSTRACT**: 741 · **METADATA_ONLY**: 2 · **NONE**: 181
-
-Judgements made on `METADATA_ONLY` evidence are recorded as
-`INSUFFICIENT_EVIDENCE`, never as hallucinations.
-
-## Provenance findings (H9)
-
-- [H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: "All studies included in this report were evaluated for methodological rigor."
-- [H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: "All studies included in this report were evaluated for performance metrics."
-- [H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: "All studies included in this report were evaluated for clinical applicability."
 
 ## Audit trail — 631 failing claims
 

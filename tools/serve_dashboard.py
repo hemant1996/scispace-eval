@@ -141,8 +141,8 @@ def sidebar(runs, current: str | None) -> str:
     items = []
     for m in runs:
         on = " on" if m.run_id == current else ""
-        rng = (f"{pct(m.hallucination_lenient)}–{pct(m.hallucination_strict)}"
-               if m.hallucination_lenient is not None else "no score")
+        rng = (f"{pct(m.unverified_lenient)}–{pct(m.unverified_strict)}"
+               if m.unverified_lenient is not None else "no score")
         items.append(
             f'<a class="runitem{on}" href="/run/{h(m.run_id)}">'
             f'<div class="rid">{h(m.run_id)}</div>'
@@ -174,13 +174,14 @@ def render_index(runs) -> bytes:
             f'<td>{h(m.report_id)}</td><td><code>{h(m.model_judge)}</code></td>'
             f'<td class="num">{m.n_claims or "–"}</td><td class="num">{m.n_judged or "–"}</td>'
             f'<td class="num">{pct(m.fabricated_reference_rate)}</td>'
-            f'<td class="num">{pct(m.hallucination_lenient)} – {pct(m.hallucination_strict)}</td>'
+            f'<td class="num">{pct(m.unverified_lenient)} – {pct(m.unverified_strict)}</td>'
+            f'<td class="num">{pct(m.direct_contradiction_rate)}</td>'
             f'<td><code>{h(m.git_sha)}{"*" if m.git_dirty else ""}</code></td></tr>')
     body = (
         '<h2 class="sec">All runs</h2>'
         '<table><thead><tr><th>Run</th><th>When</th><th>Report</th><th>Judge</th>'
         '<th>Claims</th><th>Judged</th><th>Fabricated refs</th>'
-        '<th>Hallucination interval</th><th>Code</th></tr></thead>'
+        '<th>Unverified</th><th>Direct contradiction</th><th>Code</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table>'
         '<div class="note"><b>Reading this table.</b> "Fabricated refs" is deterministic — '
         'no LLM in the path, so it carries no judge error. The hallucination interval is '
@@ -194,22 +195,31 @@ def render_run(runs, run_id: str) -> bytes:
     m, d = load_run(run_id)
     sc = json.loads((d / "S6.json").read_text()) if (d / "S6.json").exists() else {}
 
-    hero = card("Hallucination rate",
-                f'{pct(sc.get("hallucination_rate_lenient"))} – '
-                f'{pct(sc.get("hallucination_rate_strict"))}',
-                tag="judge", cls="bad", hero=True)
-    cards = [hero]
     frr = sc.get("fabricated_reference_rate")
-    cards.append(card("Fabricated references", pct(frr), tag="det",
-                      cls="ok" if frr == 0 else "bad"))
-    cards.append(card("Ref metadata errors", pct(sc.get("reference_metadata_error_rate")),
-                      tag="det", cls="warn"))
-    cards.append(card("Uncited assertions", pct(sc.get("uncited_assertion_rate")),
-                      tag="det", cls="warn"))
-    cards.append(card("Citation precision", pct(sc.get("citation_precision")), tag="judge"))
-    cards.append(card("Citation recall", pct(sc.get("citation_recall")), tag="judge"))
-    cards.append(card("Claim support", pct(sc.get("claim_support_rate")), tag="judge"))
-    cards.append(card("Contradictions", pct(sc.get("contradiction_rate")), tag="judge"))
+    t1 = "".join([
+        card("Direct contradiction", pct(sc.get("direct_contradiction_rate")),
+             tag="judge", cls="bad", hero=True),
+        card("Fabricated references", pct(frr), tag="det", cls="ok" if frr == 0 else "bad"),
+        card("Ref metadata errors", pct(sc.get("reference_metadata_error_rate")),
+             tag="det", cls="ok" if not sc.get("reference_metadata_error_rate") else "warn"),
+        card("Contradicted", pct(sc.get("contradiction_rate")), tag="judge"),
+        card("Numeric distortion", pct(sc.get("numeric_distortion_rate")), tag="judge"),
+    ])
+    t2 = "".join([
+        card("Citation misattribution", pct(sc.get("misattribution_rate")),
+             tag="judge", cls="bad"),
+        card("Uncited assertions", pct(sc.get("uncited_assertion_rate")), tag="det", cls="warn"),
+        card("Citation precision", pct(sc.get("citation_precision")), tag="judge"),
+        card("Citation recall", pct(sc.get("citation_recall")), tag="judge"),
+    ])
+    t3 = "".join([
+        card("Unverified citation rate",
+             f'{pct(sc.get("unverified_citation_rate_lenient"))} – '
+             f'{pct(sc.get("unverified_citation_rate_strict"))}',
+             tag="judge", cls="warn", hero=True),
+        card("Verified", pct(sc.get("verified_rate")), tag="judge", cls="ok"),
+        card("Per-pair view (old unit)", pct(sc.get("unverified_rate_row_level")), tag="judge"),
+    ])
 
     cfg = (
         '<dl class="kv">'
@@ -249,6 +259,29 @@ def render_run(runs, run_id: str) -> bytes:
             'for adoption") that no single paper states — a citation-practice problem, not '
             'fabrication.</div>')
 
+    outcomes = ""
+    if sc.get("claim_outcome_counts"):
+        oc = sc["claim_outcome_counts"]
+        total = sum(oc.values()) or 1
+        blurb = {
+            "VERIFIED": "a cited source states the claim",
+            "UNVERIFIED": "on-topic sources, none state it (mostly abstract-only limits)",
+            "NO_EVIDENCE": "no usable evidence could be obtained",
+            "MISATTRIBUTED": "every citation is on a different subject",
+            "CONTRADICTED": "a cited source states the opposite",
+        }
+        rows = "".join(
+            f'<tr><td><b>{h(k)}</b></td><td>{h(blurb.get(k, ""))}</td>'
+            f'<td class="num">{v}</td><td class="num">{v / total:.1%}'
+            f'<div class="bar"><i style="width:{v / total * 100:.0f}%"></i></div></td></tr>'
+            for k, v in sorted(oc.items(), key=lambda kv: -kv[1]))
+        outcomes = ('<h2 class="sec">Claim outcomes</h2>'
+                    '<table><thead><tr><th>Outcome</th><th>Meaning</th><th>n</th>'
+                    f'<th>share</th></tr></thead><tbody>{rows}</tbody></table>'
+                    f'<div class="note">One row per <b>cited claim</b> ({total} total), not '
+                    'per citation. A claim citing four papers is one row here — the report '
+                    'asserts those four <i>collectively</i> support it.</div>')
+
     cats = ""
     if sc.get("category_counts"):
         rows = []
@@ -284,8 +317,19 @@ def render_run(runs, run_id: str) -> bytes:
               'limitation, not the agent\'s.</div>')
 
     body = (
-        f'<h2 class="sec">Headline</h2><div class="cards">{"".join(cards)}</div>'
-        f'{slices}{corpus}{cats}{prov}{ev}'
+        f'<h2 class="sec">Tier 1 — fabrication signals</h2><div class="cards">{t1}</div>'
+        '<div class="note">Positive evidence the report states something untrue. This is '
+        'what "hallucination" usually means, and it is the small number.</div>'
+        f'<h2 class="sec">Tier 2 — citation integrity</h2><div class="cards">{t2}</div>'
+        '<div class="note">The cited paper is real but wrong, or absent. The claim may '
+        'still be true; the sourcing is not.</div>'
+        f'<h2 class="sec">Tier 3 — verification coverage</h2><div class="cards">{t3}</div>'
+        '<div class="note"><b>Not a fabrication measure.</b> The share of cited claims we '
+        'could not confirm from the evidence available &mdash; overwhelmingly abstracts. A '
+        'claim whose supporting figure sits in the paper&rsquo;s results table rather than '
+        'its abstract lands here despite being correct and correctly cited. Read it as a '
+        'ceiling on what is unchecked, not a count of errors.</div>'
+        f'{outcomes}{slices}{corpus}{cats}{prov}{ev}'
         f'<h2 class="sec">Run configuration</h2>{cfg}'
         f'<div style="margin-top:12px">Stages: {stages}</div>'
         f'<div class="pager"><a href="/claims/{h(run_id)}">Browse all judged claims &rarr;</a>'
@@ -395,7 +439,7 @@ def render_compare(runs, a: str | None, b: str | None) -> bytes:
         'model. Any gap between them is judge variance, not report quality — so it is a '
         'direct error bar on every judge-derived number in this dashboard.</div>'
         '<h2 class="sec">Interval sensitivity</h2>'
-        '<table><thead><tr><th>Run</th><th>Judge</th><th>Hallucination interval</th></tr>'
+        '<table><thead><tr><th>Run</th><th>Judge</th><th>Unverified</th><th>Direct contradiction</th></tr>'
         f'</thead><tbody><tr><td><a href="/run/{h(a)}">{h(a)}</a></td>'
         f'<td><code>{h(c.judge_a)}</code></td><td class="num">{ia}</td></tr>'
         f'<tr><td><a href="/run/{h(b)}">{h(b)}</a></td>'

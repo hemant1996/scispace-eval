@@ -1,36 +1,32 @@
 {
   "report_id": "P01",
+  "scoring_unit": "claim",
   "n_references": 51,
   "n_claims": 700,
   "n_check_worthy": 680,
   "fabricated_reference_rate": 0.0,
   "reference_metadata_error_rate": 0.0392156862745098,
+  "contradiction_rate": 0.006012024048096192,
+  "numeric_distortion_rate": 0.03206412825651302,
+  "direct_contradiction_rate": 0.03807615230460922,
+  "misattribution_rate": 0.16432865731462926,
   "uncited_assertion_rate": 0.2661764705882353,
   "citation_precision": 0.4288577154308617,
   "citation_recall": 0.31470588235294117,
-  "claim_support_rate": 0.3364737550471063,
-  "contradiction_rate": 0.009421265141318977,
-  "hallucination_rate_strict": 0.6635262449528937,
-  "hallucination_rate_lenient": 0.4535666218034993,
-  "category_counts": {
-    "H8": 181,
-    "H4": 325,
-    "H7": 69,
-    "H6": 17,
-    "H3": 122,
-    "H10": 3,
-    "H5": 3
+  "verified_rate": 0.4288577154308617,
+  "unverified_citation_rate_lenient": 0.37675350701402804,
+  "unverified_citation_rate_strict": 0.5711422845691383,
+  "unverified_rate_row_level": 0.4535666218034993,
+  "claim_outcome_counts": {
+    "VERIFIED": 214,
+    "NO_EVIDENCE": 97,
+    "UNVERIFIED": 103,
+    "MISATTRIBUTED": 82,
+    "CONTRADICTED": 3
   },
-  "evidence_level_counts": {
-    "NONE": 181,
-    "ABSTRACT": 741,
-    "METADATA_ONLY": 2
-  },
-  "provenance_findings": [
-    "[H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: \"All studies included in this report were evaluated for methodological rigor.\"",
-    "[H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: \"All studies included in this report were evaluated for performance metrics.\"",
-    "[H9] Claim asserts all studies were processed, but only 90 of 357 rows (25%) have extracted data: \"All studies included in this report were evaluated for clinical applicability.\""
-  ],
+  "category_counts": {},
+  "evidence_level_counts": {},
+  "provenance_findings": [],
   "by_claim_type": {
     "NUMERIC_PERFORMANCE": {
       "n": 249.0,

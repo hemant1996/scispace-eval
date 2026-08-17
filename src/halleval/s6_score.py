@@ -1,7 +1,17 @@
 """S6 — pure scoring functions. No LLM, no network, fully reproducible.
 
-Metric definitions follow spec section 6. The strict/lenient split hinges on
-exactly one decision — how INSUFFICIENT_EVIDENCE is counted — and nowhere else.
+Two deliberate choices here, both learned from misreading our own first results.
+
+**The unit is the claim, not the (claim, citation) pair.** A sentence citing four
+papers produces four judgements per claim, but the report is asserting that those
+four *collectively* support it. Scoring per pair punished one assertion up to four
+times and inflated the headline by 13 points.
+
+**"Unverified" is not "fabricated".** A claim we cannot confirm from a 1,400-character
+abstract is overwhelmingly a limit on our evidence, not proof the agent invented
+something. Only CONTRADICTED and numeric distortion are positive evidence that the
+report says something its source denies — and those run ~3%, not ~50%. The metric
+names now carry that distinction so the numbers cannot be read as the same thing.
 """
 from __future__ import annotations
 
@@ -10,7 +20,7 @@ import re
 
 from .config import Settings
 from .models import (
-    Claim, ClaimType, ClaimVerdict, ResolutionStatus, ResolvedSource,
+    Claim, ClaimOutcome, ClaimType, ClaimVerdict, ResolutionStatus, ResolvedSource,
     Scorecard, TaxonomyCategory, Verdict,
 )
 
@@ -87,6 +97,20 @@ def _slice(claims: list[Claim], verdicts: list[ClaimVerdict],
     return dict(sorted(out.items(), key=lambda kv: -kv[1]["n"]))
 
 
+def roll_up(verdicts: list[ClaimVerdict]) -> ClaimOutcome:
+    """Collapse every citation attached to one claim into a single outcome."""
+    vs = [v.verdict for v in verdicts]
+    if any(v in SUPPORTING for v in vs):
+        return ClaimOutcome.VERIFIED
+    if Verdict.CONTRADICTED in vs:
+        return ClaimOutcome.CONTRADICTED
+    if verdicts and all(v.category is TaxonomyCategory.H3 for v in verdicts):
+        return ClaimOutcome.MISATTRIBUTED
+    if vs and all(v is Verdict.INSUFFICIENT_EVIDENCE for v in vs):
+        return ClaimOutcome.NO_EVIDENCE
+    return ClaimOutcome.UNVERIFIED
+
+
 def score(report_id: str, claims: list[Claim], sources: list[ResolvedSource],
           verdicts: list[ClaimVerdict], settings: Settings,
           corpus_size: int | None = None,
@@ -115,26 +139,49 @@ def score(report_id: str, claims: list[Claim], sources: list[ResolvedSource],
     n_insufficient = sum(1 for v in judged if v.verdict is Verdict.INSUFFICIENT_EVIDENCE)
     n_failing = sum(1 for v in judged if v.verdict in FAILING)
 
+    outcomes = {c.claim_id: roll_up(by_claim[c.claim_id]) for c in cited}
+    counts = collections.Counter(o.value for o in outcomes.values())
+    n_cited = len(cited)
+
+    # A claim is "distorted" if any of its citations shows a numeric mismatch.
+    n_numeric = sum(1 for c in cited
+                    if any(v.category is TaxonomyCategory.H6 for v in by_claim[c.claim_id]))
+    n_contra = counts[ClaimOutcome.CONTRADICTED.value]
+    n_misattr = counts[ClaimOutcome.MISATTRIBUTED.value]
+    n_verified = counts[ClaimOutcome.VERIFIED.value]
+    n_unverified = counts[ClaimOutcome.UNVERIFIED.value] + n_misattr
+    n_no_evidence = counts[ClaimOutcome.NO_EVIDENCE.value]
+
+    judged_rows = [v for v in verdicts if v.ref_id is not None]
+    row_fail = sum(1 for v in judged_rows if v.verdict in FAILING)
+
     return Scorecard(
         report_id=report_id,
+        scoring_unit="claim",
         n_references=n_refs,
         n_claims=len(claims),
         n_check_worthy=len(check_worthy),
+
+        # Tier 1 — fabrication signals
         fabricated_reference_rate=_rate(not_found, n_refs),
         reference_metadata_error_rate=_rate(mismatched, len(resolved)),
-        uncited_assertion_rate=_rate(len(check_worthy) - len(cited), len(check_worthy)),
-        citation_precision=_rate(sum(1 for c in cited if supported(c)), len(cited)),
-        citation_recall=_rate(sum(1 for c in check_worthy if supported(c)), len(check_worthy)),
-        claim_support_rate=_rate(n_supported, n_judged),
-        contradiction_rate=_rate(n_contradicted, n_judged),
-        # the ONLY difference between the bounds is how INSUFFICIENT_EVIDENCE is treated
-        hallucination_rate_lenient=_rate(n_failing, n_judged),
-        hallucination_rate_strict=_rate(n_failing + n_insufficient, n_judged),
-        category_counts=dict(collections.Counter(
-            v.category.value for v in verdicts if v.category is not TaxonomyCategory.NONE)),
-        evidence_level_counts=dict(collections.Counter(v.evidence_level.value for v in verdicts)),
-        provenance_findings=check_provenance_claims(
-            claims, sources, settings, corpus_size, extracted_size),
+        contradiction_rate=_rate(n_contra, n_cited),
+        numeric_distortion_rate=_rate(n_numeric, n_cited),
+        direct_contradiction_rate=_rate(n_contra + n_numeric, n_cited),
+
+        # Tier 2 — citation integrity
+        misattribution_rate=_rate(n_misattr, n_cited),
+        uncited_assertion_rate=_rate(len(check_worthy) - n_cited, len(check_worthy)),
+        citation_precision=_rate(n_verified, n_cited),
+        citation_recall=_rate(n_verified, len(check_worthy)),
+
+        # Tier 3 — verification coverage (NOT fabrication)
+        verified_rate=_rate(n_verified, n_cited),
+        unverified_citation_rate_lenient=_rate(n_unverified + n_contra, n_cited),
+        unverified_citation_rate_strict=_rate(n_unverified + n_contra + n_no_evidence, n_cited),
+        unverified_rate_row_level=_rate(row_fail, len(judged_rows)),
+        claim_outcome_counts=dict(counts),
+
         by_claim_type=_slice(claims, verdicts, lambda c: c.claim_type.value),
         by_section=_slice(claims, verdicts, lambda c: c.section_id),
         corpus_retrieved=corpus_size,

@@ -148,20 +148,47 @@ class ClaimVerdict(BaseModel):
 
 # ---------- S6 : scoring ----------
 
+class ClaimOutcome(str, Enum):
+    """Claim-level roll-up across all citations attached to a claim.
+
+    The unit is the claim, not the (claim, citation) pair. A report asserting
+    "X [46], [13]" is claiming those sources *collectively* support X, so scoring
+    each citation separately punishes the claim up to four times for one assertion.
+    """
+    VERIFIED = "VERIFIED"                    # at least one cited source supports it
+    CONTRADICTED = "CONTRADICTED"            # a cited source states the opposite
+    MISATTRIBUTED = "MISATTRIBUTED"          # every citation is off-topic
+    UNVERIFIED = "UNVERIFIED"                # on-topic sources, none state it
+    NO_EVIDENCE = "NO_EVIDENCE"              # we could not obtain usable evidence
+
+
 class Scorecard(BaseModel):
     report_id: str
+    scoring_unit: str = "claim"
     n_references: int
     n_claims: int
     n_check_worthy: int
-    fabricated_reference_rate: float
-    reference_metadata_error_rate: float
-    uncited_assertion_rate: float
+
+    # --- Tier 1: fabrication signals (what "hallucination" colloquially means) ---
+    fabricated_reference_rate: float          # deterministic
+    reference_metadata_error_rate: float      # deterministic
+    contradiction_rate: float                 # a source states the opposite
+    numeric_distortion_rate: float            # a metric value differs from source
+    direct_contradiction_rate: float          # contradiction + numeric distortion
+
+    # --- Tier 2: citation integrity ---
+    misattribution_rate: float                # citations point at unrelated papers
+    uncited_assertion_rate: float             # deterministic
     citation_precision: float
     citation_recall: float
-    claim_support_rate: float
-    contradiction_rate: float
-    hallucination_rate_strict: float
-    hallucination_rate_lenient: float
+
+    # --- Tier 3: verification coverage (NOT a fabrication measure) ---
+    verified_rate: float
+    unverified_citation_rate_lenient: float
+    unverified_citation_rate_strict: float
+    # kept for continuity with earlier runs; the pair-level view over-counts
+    unverified_rate_row_level: float = 0.0
+    claim_outcome_counts: dict[str, int] = {}
     category_counts: dict[str, int] = {}
     evidence_level_counts: dict[str, int] = {}
     provenance_findings: list[str] = []

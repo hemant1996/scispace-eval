@@ -44,7 +44,7 @@ def _interval(d) -> tuple[float, float] | None:
     if not p.exists():
         return None
     sc = json.loads(p.read_text())
-    return (sc["hallucination_rate_lenient"], sc["hallucination_rate_strict"])
+    return (sc["unverified_citation_rate_lenient"], sc["unverified_citation_rate_strict"])
 
 
 def compare_runs(run_a: str, run_b: str) -> RunComparison:

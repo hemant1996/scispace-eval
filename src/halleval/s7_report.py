@@ -28,27 +28,56 @@ def render_markdown(sc: Scorecard, claims: list[Claim], verdicts: list[ClaimVerd
     titles = {s.ref_id: s.canonical_title for s in sources}
 
     L: list[str] = [
-        f"# Hallucination Scorecard — {sc.report_id}", "",
+        f"# Citation-Grounding Scorecard — {sc.report_id}", "",
         f"{sc.n_references} references · {sc.n_claims} atomic claims "
-        f"({sc.n_check_worthy} check-worthy)", "",
-        "## Headline", "",
-        f"**Hallucination rate: {_pct(sc.hallucination_rate_lenient)} – "
-        f"{_pct(sc.hallucination_rate_strict)}**", "",
-        "Reported as an interval, not a point. The lower bound counts only claims the",
-        "cited source actively fails to support. The upper bound also counts claims whose",
-        "evidence was too thin to judge. The interval's width measures our evidence",
-        "coverage, not the agent's quality — a wide interval means *get more full text*,",
-        "not *the agent is bad*.", "",
-        "## Metrics", "",
-        "| Metric | Value | Carries judge error? |", "|---|---|---|",
-        f"| Fabricated reference rate | {_pct(sc.fabricated_reference_rate)} | no |",
-        f"| Reference metadata error rate | {_pct(sc.reference_metadata_error_rate)} | no |",
-        f"| Uncited assertion rate | {_pct(sc.uncited_assertion_rate)} | no |",
+        f"({sc.n_check_worthy} check-worthy) · scored per **{sc.scoring_unit}**", "",
+
+        "## How to read this", "",
+        "The headline is deliberately split in three. Collapsing them into one",
+        "\"hallucination rate\" conflates *the source says otherwise* with *we could not",
+        "confirm this from a 1,400-character abstract*, and those differ by more than an",
+        "order of magnitude.", "",
+
+        "## Tier 1 — Fabrication signals", "",
+        "Positive evidence that the report states something untrue. This is what",
+        "\"hallucination\" usually means.", "",
+        "| Metric | Value | Judge error? |", "|---|---|---|",
+        f"| Fabricated references | {_pct(sc.fabricated_reference_rate)} | no |",
+        f"| Reference metadata errors | {_pct(sc.reference_metadata_error_rate)} | no |",
+        f"| Contradicted claims | {_pct(sc.contradiction_rate)} | yes |",
+        f"| Numeric distortion | {_pct(sc.numeric_distortion_rate)} | yes |",
+        f"| **Direct contradiction (combined)** | **{_pct(sc.direct_contradiction_rate)}** | yes |",
+        "",
+
+        "## Tier 2 — Citation integrity", "",
+        "The cited paper is real, but it is the wrong paper, or there is no paper at all.",
+        "The claim may still be true; the *sourcing* is not.", "",
+        "| Metric | Value | Judge error? |", "|---|---|---|",
+        f"| Citation misattribution | {_pct(sc.misattribution_rate)} | yes |",
+        f"| Uncited assertions | {_pct(sc.uncited_assertion_rate)} | no |",
         f"| Citation precision (ALCE) | {_pct(sc.citation_precision)} | yes |",
         f"| Citation recall (ALCE) | {_pct(sc.citation_recall)} | yes |",
-        f"| Claim support rate | {_pct(sc.claim_support_rate)} | yes |",
-        f"| Contradiction rate | {_pct(sc.contradiction_rate)} | yes |", "",
+        "",
+
+        "## Tier 3 — Verification coverage", "",
+        f"**Unverified citation rate: {_pct(sc.unverified_citation_rate_lenient)} – "
+        f"{_pct(sc.unverified_citation_rate_strict)}**", "",
+        "**This is not a fabrication measure.** It is the share of cited claims we could",
+        "not confirm from the evidence available — overwhelmingly abstracts. A claim whose",
+        "supporting number sits in the paper's results table, not its abstract, lands here",
+        "despite being correct and correctly cited. Read it as a ceiling on what remains",
+        "unchecked, not a count of errors.", "",
+        f"Verified: {_pct(sc.verified_rate)} of cited claims.", "",
+        f"For contrast, scoring per (claim × citation) pair instead of per claim gives "
+        f"{_pct(sc.unverified_rate_row_level)} — the same data, a unit that counts one "
+        f"assertion once per citation.", "",
     ]
+
+    if sc.claim_outcome_counts:
+        L += ["## Claim outcomes", "", "| Outcome | Count |", "|---|---|"]
+        L += [f"| {k} | {v} |" for k, v in sorted(sc.claim_outcome_counts.items(),
+                                                  key=lambda kv: -kv[1])]
+        L += [""]
 
     if sc.by_claim_type:
         L += ["## By claim type", "",

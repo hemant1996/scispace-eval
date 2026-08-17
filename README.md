@@ -36,17 +36,20 @@ Metrics follow the long-form factuality literature rather than a bespoke rubric 
 
 Findings are separated by how much they can be trusted:
 
-| No judge error (deterministic) | Judge-derived |
-|---|---|
-| Fabricated reference rate | Citation precision / recall (ALCE) |
-| Reference metadata error rate | Claim support rate |
-| Uncited assertion rate | Contradiction rate |
-| Provenance / corpus-coverage checks | Hallucination interval |
+Results are reported in **three tiers**, because collapsing them into one
+"hallucination rate" conflates *the source says otherwise* with *we could not confirm
+this from an abstract* — and those differ by more than an order of magnitude.
 
-The headline is reported as a **bounded interval**, never a point. The lower bound
-counts only claims the cited source actively fails to support; the upper bound also
-counts claims whose evidence was too thin to judge. The interval's *width* is a measure
-of evidence coverage, not model quality.
+| Tier | Metrics | Reads as |
+|---|---|---|
+| **1 — Fabrication** | fabricated references, contradiction, numeric distortion | the report states something untrue |
+| **2 — Citation integrity** | misattribution, uncited assertions, ALCE precision/recall | the sourcing is wrong; the claim may not be |
+| **3 — Verification coverage** | unverified citation rate (interval) | a ceiling on what is unchecked — **not an error count** |
+
+**The scoring unit is the claim, not the (claim × citation) pair.** A sentence citing
+four papers asserts they collectively support it, so scoring per citation punishes one
+assertion up to four times — worth 13 points on the headline. The per-pair figure is
+still reported, for contrast only.
 
 ---
 
