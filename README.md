@@ -96,6 +96,16 @@ anyway. See `looks_binary` / `looks_like_page_chrome` in `s4_gather_evidence.py`
 
 ---
 
+## Inputs are not in this repo
+
+`test_data/` (the generated report and the agent's internal retrieval tables) and `runs/`
+are gitignored on purpose. They are SciSpace's own product output, including paper
+abstracts — fine to share directly, not something to make publicly searchable. Without
+them the suite runs **86 passed, 8 skipped**; the skips name what is missing.
+
+All results are reproduced in [`docs/findings.md`](docs/findings.md) and
+[`docs/summary.md`](docs/summary.md).
+
 ## Adding a report
 
 1. Export the report from SciSpace as **Markdown** (PDF export is truncated and mangles

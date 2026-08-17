@@ -1,5 +1,6 @@
 import pathlib
 
+from conftest import needs_report
 from halleval.s1_ingest import (
     ingest, parse_references, split_body_and_references, split_sentences,
 )
@@ -43,6 +44,7 @@ def test_sentence_captures_multi_citation_groups():
     assert len(split_sentences("Single-cancer approaches achieved 0.92-0.99 [46], [13].")) == 1
 
 
+@needs_report
 def test_ingest_on_the_real_report_matches_measured_structure():
     doc = ingest("P01", REAL, "prompt text")
     assert len(doc.references) == 51
@@ -54,6 +56,7 @@ def test_ingest_on_the_real_report_matches_measured_structure():
     assert doc.title.startswith("AI-Based Early Cancer Detection")
 
 
+@needs_report
 def test_table_of_contents_is_excluded_from_claims():
     doc = ingest("P01", REAL, "prompt text")
     toc = [s for s in doc.sentences if s.section_title.lower() == "table of contents"]
@@ -79,6 +82,7 @@ def test_year_prefers_month_year_over_stray_numerals():
     assert parse_references(raw)[0].year == 2021
 
 
+@needs_report
 def test_real_report_years_are_all_plausible():
     doc = ingest("P01", REAL, "prompt text")
     bad = [(r.ref_id, r.year) for r in doc.references

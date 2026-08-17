@@ -1,7 +1,15 @@
+# --- secrets ---
 .env
+
+# --- python ---
 __pycache__/
 *.pyc
-.cache/
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# --- generated pipeline artifacts (regenerate with `halleval run`) ---
 data/01_reports/
 data/02_sources/
 data/03_claims/
@@ -9,5 +17,24 @@ data/04_evidence/
 data/05_verdicts/
 data/06_scores/
 reports/
-.pytest_cache/
-*.egg-info/
+.cache/
+
+# --- SciSpace product output: NOT ours to republish ---
+# The generated report and the agent's internal retrieval tables are SciSpace's
+# own output, including paper abstracts. Fine to share directly with their team;
+# not something to make publicly searchable. Drop the files in locally and the
+# pipeline picks them up via data/00_prompts/prompt_suite.yaml.
+test_data/*.md
+test_data/*.pdf
+test_data/agent_artifacts_*/
+
+# Frozen runs embed that same report text and abstracts, so they follow the
+# same rule. Metrics and validation results are reproduced in docs/findings.md.
+runs/
+
+# The trimmed fixture IS tracked — it is a short excerpt needed for tests.
+!tests/fixtures/report_p01.md
+
+# Labelling worksheet embeds claim + abstract text; the finished labels
+# (claim_id, ref_id, label) carry no source content and ARE tracked.
+gold/gold_labels_TODO.jsonl
