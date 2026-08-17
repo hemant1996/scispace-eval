@@ -14,16 +14,17 @@ for the wider eval suite.
 
 ```bash
 cp .env.example .env                     # add your OPENAI_API_KEY
-python -m pytest tests/ -q               # 84 tests, no API key needed
+python -m pytest tests/ -q               # 93 tests, no API key needed
 
 PYTHONPATH=src python3 -m halleval.cli run --report-id P01 --all
 open reports/scorecard_P01.md
 ```
 
-Browse everything rendered, with a live pipeline-progress strip:
+Two surfaces — run data and prose are deliberately separate:
 
 ```bash
-python3 tools/serve_spec.py              # → http://localhost:8765
+python3 tools/serve_dashboard.py         # → http://localhost:8787  runs, metrics, claims
+python3 tools/serve_docs.py              # → http://localhost:8765  spec, plan, findings
 ```
 
 ---
@@ -33,8 +34,6 @@ python3 tools/serve_spec.py              # → http://localhost:8765
 Metrics follow the long-form factuality literature rather than a bespoke rubric —
 **FActScore** (atomic claim decomposition), **SAFE** (retrieval as verifier), and
 **ALCE** (citation precision/recall), so the numbers are comparable to published work.
-
-Findings are separated by how much they can be trusted:
 
 Results are reported in **three tiers**, because collapsing them into one
 "hallucination rate" conflates *the source says otherwise* with *we could not confirm
@@ -109,9 +108,28 @@ anyway. See `looks_binary` / `looks_like_page_chrome` in `s4_gather_evidence.py`
 
 ---
 
-## Judge validation
+## Runs and judge reliability
 
-Not yet done — the significant gap, and stated as such in the findings.
+Every full run freezes into `runs/<id>/` with provenance — git SHA, per-stage model,
+input file hash, thresholds — plus all stage artifacts and the scorecard.
+
+```bash
+PYTHONPATH=src python3 -m halleval.cli runs                      # list
+PYTHONPATH=src JUDGE_MODEL=gpt-4.1 python3 tools/run_stage.py s5 P01   # swap judge only
+PYTHONPATH=src python3 -m halleval.cli rescore                   # regenerate derived scores
+```
+
+`rescore` recomputes S6/S7 inside frozen runs from their own verdicts, so a metric
+definition change keeps every run comparable without re-judging.
+
+Two runs over identical claims and evidence, differing only in judge model, give
+**Cohen's κ = 0.560** (0.670 binary) — below the 0.6 gate the plan committed to before
+any results existed. See `/compare` on the dashboard.
+
+## Human judge validation
+
+Not yet done — the remaining gap. The cross-model run bounds judge *variance*, not
+*accuracy*: two models can agree and both be wrong.
 
 ```bash
 PYTHONPATH=src python3 tools/make_gold_template.py P01 --n 40
@@ -129,8 +147,8 @@ make the resulting κ meaningless.
 
 ```
 src/halleval/        pipeline stages, clients, contracts
-tools/               concurrent stage runner, gold sampler, local doc server
-tests/               84 tests; real-artifact assertions pin measured ground truth
+tools/               stage runner, gold sampler, docs server, eval dashboard
+tests/               93 tests; real-artifact assertions pin measured ground truth
 docs/specs/          design spec
 docs/plans/          implementation plan
 docs/findings.md     results
