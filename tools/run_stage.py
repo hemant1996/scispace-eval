@@ -68,11 +68,24 @@ def run_s4(report_id: str, workers: int) -> None:
                json.loads((ROOT / f"data/02_sources/{report_id}.json").read_text())]
     print(f"S4: {len(sources)} sources, {workers} workers", flush=True)
 
+    from halleval.s1_ingest import ingest as _ingest
+    from halleval.s2b_link_table import link_table
+    path, prompt = _report_path(report_id)
+    import yaml
+    suite = yaml.safe_load((ROOT / "data/00_prompts/prompt_suite.yaml").read_text())
+    entry = next(p for p in suite["prompts"] if p["id"] == report_id)
+    tabs = {}
+    if entry.get("artifacts_dir"):
+        doc = _ingest(report_id, path, prompt)
+        links = link_table(doc.references, ROOT / entry["artifacts_dir"])
+        tabs = {k: v.table_abstract for k, v in links.items()}
+        print(f"  table abstracts available: {sum(1 for v in tabs.values() if v)}", flush=True)
+
     def work(src):
         try:
-            return build_evidence(src, _fetch_full_text(src), S)
+            return build_evidence(src, _fetch_full_text(src), S, tabs.get(src.ref_id))
         except Exception:
-            return build_evidence(src, None, S)
+            return build_evidence(src, None, S, tabs.get(src.ref_id))
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         evs = list(pool.map(work, sources))

@@ -20,19 +20,29 @@ def _clean(text: str) -> str:
     return " ".join(_TAGS.sub(" ", text).split())
 
 
-def build_evidence(src: ResolvedSource, full_text: str | None, settings: Settings) -> Evidence:
-    """Choose the strongest evidence available and label its level honestly."""
+def build_evidence(src: ResolvedSource, full_text: str | None, settings: Settings,
+                   table_abstract: str | None = None) -> Evidence:
+    """Choose the strongest evidence available and label its level honestly.
+
+    `table_abstract` comes from the agent's own consolidated table. It is preferred
+    over an API abstract of the same length because it is literally the text the
+    agent had in hand, which is the correct evidence for a faithfulness question.
+    """
     if src.status is ResolutionStatus.NOT_FOUND:
         return Evidence(ref_id=src.ref_id, level=EvidenceLevel.NONE, text="")
 
-    if full_text and len(full_text) > len(src.abstract or ""):
+    abstract = table_abstract or src.abstract
+    if table_abstract and src.abstract and len(src.abstract) > len(table_abstract) * 2:
+        abstract = src.abstract  # a much richer API abstract still wins
+
+    if full_text and len(full_text) > len(abstract or ""):
         return Evidence(ref_id=src.ref_id, level=EvidenceLevel.FULL_TEXT,
                         text=_clean(full_text)[: settings.max_evidence_chars],
                         source_url=src.oa_url)
 
-    if src.abstract:
+    if abstract:
         return Evidence(ref_id=src.ref_id, level=EvidenceLevel.ABSTRACT,
-                        text=_clean(src.abstract)[: settings.max_evidence_chars],
+                        text=_clean(abstract)[: settings.max_evidence_chars],
                         source_url=src.oa_url)
 
     meta = " | ".join(x for x in [src.canonical_title, src.canonical_venue,
@@ -48,8 +58,16 @@ def _fetch_full_text(src: ResolvedSource) -> str | None:
 
 
 def gather_evidence(sources: list[ResolvedSource], settings: Settings,
-                    fetch_full_text: bool = True) -> dict[int, Evidence]:
+                    fetch_full_text: bool = True,
+                    table_abstracts: dict[int, str | None] | None = None
+                    ) -> dict[int, Evidence]:
+    table_abstracts = table_abstracts or {}
     return {
-        s.ref_id: build_evidence(s, _fetch_full_text(s) if fetch_full_text else None, settings)
+        s.ref_id: build_evidence(
+            s,
+            _fetch_full_text(s) if fetch_full_text else None,
+            settings,
+            table_abstracts.get(s.ref_id),
+        )
         for s in sources
     }

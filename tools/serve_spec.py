@@ -18,9 +18,33 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = {
     "/": ROOT / "docs" / "specs" / "2026-08-17-hallucination-eval-design.md",
     "/plan": ROOT / "docs" / "plans" / "2026-08-17-hallucination-eval-pipeline.md",
+    "/scorecard": ROOT / "reports" / "scorecard_P01.md",
     "/findings": ROOT / "docs" / "findings.md",
 }
-NAV = [("/", "Spec"), ("/plan", "Plan"), ("/findings", "Findings")]
+NAV = [("/", "Spec"), ("/plan", "Plan"), ("/scorecard", "Scorecard"), ("/findings", "Findings")]
+
+# Pipeline stages, shown as a live progress strip so the run is visible while it works.
+STAGES = [
+    ("S1 ingest", ROOT / "data" / "01_reports" / "P01.json"),
+    ("S2 refs", ROOT / "data" / "02_sources" / "P01.json"),
+    ("S3 claims", ROOT / "data" / "03_claims" / "P01.json"),
+    ("S4 evidence", ROOT / "data" / "04_evidence" / "P01.json"),
+    ("S5 verdicts", ROOT / "data" / "05_verdicts" / "P01.json"),
+    ("S6 scores", ROOT / "data" / "06_scores" / "P01.json"),
+    ("S7 report", ROOT / "reports" / "scorecard_P01.md"),
+]
+
+
+def _pipeline_strip() -> str:
+    cells = []
+    for label, path in STAGES:
+        done = path.exists()
+        size = f"{path.stat().st_size // 1024}K" if done else "pending"
+        cells.append(
+            f'<div class="stage {"done" if done else "todo"}">'
+            f'<span class="sname">{label}</span><span class="ssize">{size}</span></div>'
+        )
+    return f'<div class="pipeline">{"".join(cells)}</div>'
 
 CSS = """
 :root {
@@ -48,6 +72,16 @@ body {
 }
 .nav a.on { color: var(--accent); border-color: var(--accent); }
 .nav a.off { opacity: .42; }
+.pipeline { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 34px; }
+.stage {
+  display: flex; flex-direction: column; gap: 3px; padding: 8px 12px;
+  border: 1px solid var(--rule); border-radius: 7px; background: var(--panel); min-width: 92px;
+}
+.stage .sname { font-size: 12px; font-weight: 600; }
+.stage .ssize { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage.done { border-color: var(--accent); }
+.stage.done .sname { color: var(--accent); }
+.stage.todo { opacity: .45; }
 h1 { font-size: 2.05rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; }
 h2 {
   font-size: 1.32rem; letter-spacing: -.01em; margin: 2.6em 0 .7em;
@@ -97,6 +131,7 @@ PAGE = """<!doctype html>
 <title>{title}</title><style>{css}</style>
 </head><body><div class="wrap">
 <div class="nav">{nav}</div>
+{pipeline}
 {body}
 <div class="foot">Served from <code>{path}</code> &middot; live-reloads on save</div>
 </div><script>{js}</script></body></html>
@@ -129,12 +164,13 @@ def render(path_key: str) -> str:
         )
     return PAGE.format(
         title="Hallucination Evals — SciSpace", css=CSS, js=JS,
-        nav=_nav(path_key), body=body, path=doc.name,
+        nav=_nav(path_key), pipeline=_pipeline_strip(), body=body, path=doc.name,
     )
 
 
 def _mtimes() -> dict[str, float]:
-    return {k: (v.stat().st_mtime if v.exists() else 0.0) for k, v in DOCS.items()}
+    watched = list(DOCS.items()) + [(n, p) for n, p in STAGES]
+    return {k: (v.stat().st_mtime if v.exists() else 0.0) for k, v in watched}
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
