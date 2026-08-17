@@ -21,12 +21,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = {
     "/": ROOT / "docs" / "specs" / "2026-08-17-hallucination-eval-design.md",
     "/plan": ROOT / "docs" / "plans" / "2026-08-17-hallucination-eval-pipeline.md",
+    "/summary": ROOT / "docs" / "summary.md",
     "/findings": ROOT / "docs" / "findings.md",
     "/task2": ROOT / "docs" / "task2-production-readiness.md",
     "/readme": ROOT / "README.md",
 }
-NAV = [("/findings", "Findings"), ("/task2", "Task 2"), ("/", "Spec"),
-       ("/plan", "Plan"), ("/readme", "README")]
+NAV = [("/summary", "Summary"), ("/findings", "Findings"), ("/task2", "Task 2"),
+       ("/", "Spec"), ("/plan", "Plan"), ("/readme", "README")]
 
 
 CSS = """
