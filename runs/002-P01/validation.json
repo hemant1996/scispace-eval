@@ -1,0 +1,53 @@
+{
+  "n_compared": 40,
+  "kappa": 0.2767295597484276,
+  "accuracy": 0.425,
+  "per_label": {
+    "INSUFFICIENT_EVIDENCE": {
+      "precision": 0.375,
+      "recall": 0.375,
+      "support": 8.0
+    },
+    "PARTIALLY_SUPPORTED": {
+      "precision": 0.4444444444444444,
+      "recall": 0.5,
+      "support": 8.0
+    },
+    "SUPPORTED": {
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "support": 6.0
+    },
+    "UNSUPPORTED": {
+      "precision": 0.75,
+      "recall": 0.3333333333333333,
+      "support": 18.0
+    }
+  },
+  "confusion": {
+    "UNSUPPORTED->UNSUPPORTED": 6,
+    "UNSUPPORTED->INSUFFICIENT_EVIDENCE": 4,
+    "INSUFFICIENT_EVIDENCE->SUPPORTED": 3,
+    "SUPPORTED->SUPPORTED": 4,
+    "PARTIALLY_SUPPORTED->PARTIALLY_SUPPORTED": 4,
+    "INSUFFICIENT_EVIDENCE->INSUFFICIENT_EVIDENCE": 3,
+    "PARTIALLY_SUPPORTED->INSUFFICIENT_EVIDENCE": 1,
+    "UNSUPPORTED->PARTIALLY_SUPPORTED": 3,
+    "UNSUPPORTED->CONTRADICTED": 5,
+    "PARTIALLY_SUPPORTED->CONTRADICTED": 2,
+    "PARTIALLY_SUPPORTED->SUPPORTED": 1,
+    "INSUFFICIENT_EVIDENCE->UNSUPPORTED": 2,
+    "SUPPORTED->PARTIALLY_SUPPORTED": 2
+  },
+  "flip_rate": null,
+  "binary_failed": {
+    "accuracy": 0.725,
+    "kappa": 0.4358974358974359
+  },
+  "binary_supported": {
+    "accuracy": 0.775,
+    "kappa": 0.5287958115183247
+  },
+  "gold_annotator": "author (single, non-independent)",
+  "gold_n": 39
+}

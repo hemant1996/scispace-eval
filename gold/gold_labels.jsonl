@@ -1,0 +1,39 @@
+{"claim_id": "sec16-001-c0", "ref_id": 19, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec15-005-c1", "ref_id": 15, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec17-003-c0", "ref_id": 19, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec17-002-c1", "ref_id": 15, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec22-004-c3", "ref_id": 34, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec20-000-c2", "ref_id": 33, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec22-003-c0", "ref_id": 41, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec16-006-c1", "ref_id": 43, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "label_v1": "INSUFFICIENT_EVIDENCE", "evidence_truncated_at_labelling": true}
+{"claim_id": "sec22-005-c1", "ref_id": 43, "label": "SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec16-005-c2", "ref_id": 43, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec23-004-c4", "ref_id": null, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec15-009-c1", "ref_id": 51, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec21-003-c5", "ref_id": 24, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec15-009-c0", "ref_id": 51, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec02-006-c2", "ref_id": 30, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec19-001-c1", "ref_id": 10, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec16-008-c1", "ref_id": 14, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec17-005-c0", "ref_id": 43, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "label_v1": "INSUFFICIENT_EVIDENCE", "evidence_truncated_at_labelling": true}
+{"claim_id": "sec06-005-c1", "ref_id": 21, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec13-004-c1", "ref_id": 3, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec16-008-c1", "ref_id": 4, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec04-006-c3", "ref_id": 12, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec19-003-c6", "ref_id": 43, "label": "SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec22-001-c4", "ref_id": 51, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec04-011-c5", "ref_id": 6, "label": "SUPPORTED", "annotator": "author", "annotated_blind": true, "label_v1": "INSUFFICIENT_EVIDENCE", "evidence_truncated_at_labelling": true}
+{"claim_id": "sec19-002-c1", "ref_id": 19, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec12-008-c7", "ref_id": 6, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec19-002-c0", "ref_id": 15, "label": "SUPPORTED", "annotator": "author", "annotated_blind": true, "label_v1": "PARTIALLY_SUPPORTED", "evidence_truncated_at_labelling": true}
+{"claim_id": "sec19-003-c3", "ref_id": 49, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec02-004-c1", "ref_id": null, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec19-003-c9", "ref_id": 50, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec05-003-c1", "ref_id": 5, "label": "SUPPORTED", "annotator": "author", "annotated_blind": true, "label_v1": "INSUFFICIENT_EVIDENCE", "evidence_truncated_at_labelling": true}
+{"claim_id": "sec08-010-c0", "ref_id": 49, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec16-008-c0", "ref_id": 14, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec06-001-c2", "ref_id": 8, "label": "PARTIALLY_SUPPORTED", "annotator": "author", "annotated_blind": true, "label_v1": "INSUFFICIENT_EVIDENCE", "evidence_truncated_at_labelling": true}
+{"claim_id": "sec15-001-c4", "ref_id": 11, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec05-010-c3", "ref_id": 10, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec13-004-c0", "ref_id": 3, "label": "UNSUPPORTED", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}
+{"claim_id": "sec20-004-c5", "ref_id": 29, "label": "INSUFFICIENT_EVIDENCE", "annotator": "author", "annotated_blind": true, "evidence_truncated_at_labelling": true}

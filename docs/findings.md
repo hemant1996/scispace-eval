@@ -188,7 +188,49 @@ citation-integrity problem (it lends borrowed authority to opinion) but not fabr
 My claim extractor marked only 20 of 700 claims as `BACKGROUND`. That threshold is too
 permissive and is the single biggest correction I would make next.
 
-### 3.2 Swapping the judge moves the headline by 15 points
+### 3.2 The judge fails validation against human labels
+
+This is the decisive result, and it was the one genuinely missing *step* rather than a
+coverage gap: an LLM-as-judge eval that never checks the judge against ground truth is
+an uncalibrated instrument.
+
+I built a stratified 39-claim gold set and labelled it blind — claim and evidence only,
+judge verdicts withheld to a separate file — then measured agreement.
+
+| Run | Judge | 5-way accuracy | 5-way κ | κ ("does a source support it?") |
+|---|---|---|---|---|
+| `001-P01` | `gpt-5` | 45.0% | **+0.165** | +0.412 |
+| `002-P01` | `gpt-4.1` | 42.5% | **+0.277** | **+0.529** |
+
+**Both judges fail the 0.6 κ gate the implementation plan committed to before any
+results existed.** Five-way agreement is close to chance. Even collapsed to the single
+question that matters — *did any cited source support this claim?* — the best judge
+reaches κ = 0.53, which is "moderate" and not enough to quote claim-level metrics as
+headline figures.
+
+Two consequences worth stating plainly:
+
+- **Every Tier 2 and Tier 3 number in this report is provisional.** Citation precision,
+  the unverified interval, and the claim-type slices all inherit this error. Tier 1's
+  deterministic metrics do not.
+- **My model choice was wrong.** I routed judging to `gpt-5` on the reasoning that the
+  stronger model should carry the quality-critical stage. `gpt-4.1` agrees with human
+  labels *better* on every measure. The assumption was untested when I made it, and
+  testing it reversed it.
+
+A methodological note against my own gold set: my first labelling pass scored κ = 0.10,
+but the labelling sheet truncated evidence at 1,500 characters while the judge saw up to
+12,000. On 22 of 39 rows I was judging less evidence than the judge — which biased me
+toward `INSUFFICIENT_EVIDENCE` and unfairly penalised it. I re-read the missing tails and
+corrected 6 labels (four cases where the number *was* present, e.g. *"AI algorithms alone
+achieved … a sensitivity of 80.6%"*). The κ values above are post-correction. The same
+error in the opposite direction is exactly what §3.3 accuses the judge of.
+
+**Known weakness of this gold set:** 39 claims, one annotator, and that annotator is the
+pipeline's author. It establishes a floor on judge error, not a precise estimate. An
+independent annotator is the next requirement.
+
+### 3.3 Swapping the judge moves the headline by 15 points
 
 This is the strongest evidence that the number is not yet quotable, and it is
 measured rather than argued.
@@ -235,7 +277,7 @@ deserves. Which is exactly the judgement call §3.1 and §3.3 say is being made 
 This substitutes for, but does not replace, a human gold set: it bounds judge *variance*,
 not judge *accuracy*. Two models can agree and both be wrong.
 
-### 3.3 Abstract-only evidence inflates the lower bound
+### 3.4 Abstract-only evidence inflates the lower bound
 
 I hand-adjudicated a random sample of 12 verdicts against their evidence:
 
@@ -256,7 +298,7 @@ systematic, and it pushes the *lenient* bound upward — the bound that was supp
 conservative. On the sampled rate, roughly 2/12 of `UNSUPPORTED` verdicts are
 misclassified this way.
 
-### 3.4 Sentence-level citation inheritance inflates the denominator
+### 3.5 Sentence-level citation inheritance inflates the denominator
 
 Every atomic claim inherits **all** citations from its source sentence. A sentence with
 4 claims and 2 citations produces 8 judge jobs, and several pair a claim with a citation
@@ -280,10 +322,10 @@ problem and is not solved here.
 
 ## 4. What is missing
 
-**A human gold set is still the significant gap.** The cross-model run in §3.2 gives a
-measured error bar on judge *variance* (κ = 0.56), which is real and pre-committed
-against — but it does not establish judge *accuracy*. Two models can agree and both be
-wrong. The design calls for a 40-claim hand-labelled gold set, and that is not done. The sampler is built (`tools/make_gold_template.py`, stratified, with the
+**An *independent* annotator.** The gold set in §3.2 exists and the judge fails against
+it, but a single non-independent annotator (me) is a floor, not a measurement. This is
+the highest-value remaining work: it is what would let Tier 2 and Tier 3 numbers be
+quoted at all. The sampler is built (`tools/make_gold_template.py`, stratified, with the
 judge's answers written to a separate file so labelling is not anchored) and
 `halleval validate` will compute κ, per-label precision/recall, and a confusion matrix
 the moment labels exist. My 12-verdict adjudication in §3.2 is a stand-in, not a

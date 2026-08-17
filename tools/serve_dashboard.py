@@ -303,6 +303,28 @@ def render_run(runs, run_id: str) -> bytes:
                   'top-N cap, not a property of the papers. The report claims all 357 were '
                   'evaluated.</div>')
 
+    val = ""
+    vp = d / "validation.json"
+    if vp.exists():
+        v = json.loads(vp.read_text())
+        k5, kb = v["kappa"], v["binary_supported"]["kappa"]
+
+        def kc(k):
+            return "ok" if k >= 0.8 else ("warn" if k >= 0.6 else "bad")
+
+        val = ('<h2 class="sec">Judge validation vs human labels</h2><div class="cards">' +
+               card("Gold claims", str(v["n_compared"])) +
+               card("Accuracy (5-way)", f'{v["accuracy"]:.1%}', cls=kc(v["accuracy"])) +
+               card("Cohen's \u03ba (5-way)", f'{k5:+.3f}', cls=kc(k5)) +
+               card("Cohen's \u03ba (supported y/n)", f'{kb:+.3f}', cls=kc(kb)) +
+               '</div>'
+               '<div class="note"><b>This is the number that governs every judge-derived '
+               'metric above.</b> \u03ba below 0.6 was the pre-committed gate for quoting '
+               'claim-level results as headline figures, and this run does not clear it. The '
+               'gold set is 39 claims labelled by the pipeline\'s own author &mdash; a single, '
+               'non-independent annotator &mdash; so treat it as a floor on judge error, not a '
+               'precise estimate.</div>')
+
     prov = ""
     if sc.get("provenance_findings"):
         items = "".join(f"<li>{h(f)}</li>" for f in sc["provenance_findings"])
@@ -329,7 +351,7 @@ def render_run(runs, run_id: str) -> bytes:
         'claim whose supporting figure sits in the paper&rsquo;s results table rather than '
         'its abstract lands here despite being correct and correctly cited. Read it as a '
         'ceiling on what is unchecked, not a count of errors.</div>'
-        f'{outcomes}{slices}{corpus}{cats}{prov}{ev}'
+        f'{val}{outcomes}{slices}{corpus}{cats}{prov}{ev}'
         f'<h2 class="sec">Run configuration</h2>{cfg}'
         f'<div style="margin-top:12px">Stages: {stages}</div>'
         f'<div class="pager"><a href="/claims/{h(run_id)}">Browse all judged claims &rarr;</a>'
