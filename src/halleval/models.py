@@ -165,3 +165,9 @@ class Scorecard(BaseModel):
     category_counts: dict[str, int] = {}
     evidence_level_counts: dict[str, int] = {}
     provenance_findings: list[str] = []
+    # Slices. Generic editorial claims and specific numeric claims fail for very
+    # different reasons, and a blended rate hides which one the team should fix.
+    by_claim_type: dict[str, dict[str, float]] = {}
+    by_section: dict[str, dict[str, float]] = {}
+    corpus_retrieved: int | None = None
+    corpus_extracted: int | None = None

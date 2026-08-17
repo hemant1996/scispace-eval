@@ -115,3 +115,34 @@ def test_judge_all_emits_one_verdict_per_citation_on_multi_cited_claims():
 def test_non_check_worthy_claims_are_skipped_entirely():
     claim = CLAIM.model_copy(update={"check_worthy": False})
     assert judge_all([claim], {}, {}, S, FakeLLM()) == []
+
+
+SCREEN_CASES = [
+    # (expect_same_domain, claim, cited_title) — validated against gpt-5-mini
+    (False, "cfDNA fragmentomics assays for renal cell carcinoma showed early-detection promise.",
+            "Deep Neural Networks Improve Radiologists' Performance in Breast Cancer Screening"),
+    (False, "Fate-AI achieved AUC 0.973 for colon cancer using circulating DNA fragmentomics.",
+            "Artificial Intelligence in Ultrasound Imaging: Current Research and Applications"),
+    (True, "Multi-modal approaches increase complexity in data integration.",
+           "Systematic Review: Comparing AI-Based Algorithms and Radiologists in Lung Nodules"),
+    (True, "Cost-effectiveness analyses inform resource allocation in constrained settings.",
+           "Early Cancer Detection Using Deep Learning and Medical Imaging: A Survey"),
+    (True, "Attention mechanisms enhance clinical trust in models.",
+           "The use of AI tools in cancer detection compared to traditional imaging"),
+]
+
+
+def test_screen_prompt_encodes_the_false_positive_guardrails():
+    """The first screen flagged 128 misattributions; most were generic discussion
+    claims, not real domain clashes. The prompt must name that failure explicitly."""
+    from halleval.s5_judge import SCREEN_PROMPT
+    lowered = SCREEN_PROMPT.lower()
+    assert "default to same_domain=true" in lowered
+    assert "review" in lowered and "survey" in lowered
+    assert "uncertainty is not mismatch" in lowered
+    assert "renal cell carcinoma" in lowered  # the worked positive example
+
+
+def test_screen_cases_are_documented_for_regression():
+    assert sum(1 for e, _, _ in SCREEN_CASES if not e) == 2
+    assert sum(1 for e, _, _ in SCREEN_CASES if e) == 3

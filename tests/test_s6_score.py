@@ -107,3 +107,24 @@ def test_provenance_claim_within_tolerance_is_not_flagged():
     claims = [_claim("c1", [], ctype=ClaimType.PROVENANCE,
                      text="This report reviews 50 studies.")]
     assert check_provenance_claims(claims, _srcs(51), S) == []
+
+
+def test_scorecard_slices_by_claim_type():
+    """Generic editorial claims and specific numeric claims fail for different
+    reasons; a blended rate hides which one the team should fix."""
+    claims = [_claim("c1", [1], ctype=ClaimType.NUMERIC_PERFORMANCE),
+              _claim("c2", [1], ctype=ClaimType.NUMERIC_PERFORMANCE),
+              _claim("c3", [1], ctype=ClaimType.CAUSAL)]
+    verdicts = [_v("c1", Verdict.SUPPORTED), _v("c2", Verdict.SUPPORTED),
+                _v("c3", Verdict.UNSUPPORTED, TaxonomyCategory.H4)]
+    sc = score("P01", claims, _srcs(), verdicts, S)
+    assert sc.by_claim_type["NUMERIC_PERFORMANCE"]["support_rate"] == 1.0
+    assert sc.by_claim_type["CAUSAL"]["support_rate"] == 0.0
+    assert sc.by_claim_type["NUMERIC_PERFORMANCE"]["n"] == 2.0
+
+
+def test_scorecard_records_corpus_coverage():
+    sc = score("P01", [_claim("c1", [1])], _srcs(), [_v("c1", Verdict.SUPPORTED)], S,
+               corpus_size=357, extracted_size=90)
+    assert sc.corpus_retrieved == 357
+    assert sc.corpus_extracted == 90

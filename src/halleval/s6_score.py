@@ -61,6 +61,32 @@ def check_provenance_claims(claims: list[Claim], sources: list[ResolvedSource],
     return findings
 
 
+def _slice(claims: list[Claim], verdicts: list[ClaimVerdict],
+           key) -> dict[str, dict[str, float]]:
+    """Per-group support and hallucination rates, so blended numbers can be unpacked."""
+    by_claim = {c.claim_id: c for c in claims}
+    groups: dict[str, list[ClaimVerdict]] = collections.defaultdict(list)
+    for v in verdicts:
+        claim = by_claim.get(v.claim_id)
+        if claim is None or v.ref_id is None:
+            continue
+        groups[key(claim)].append(v)
+
+    out: dict[str, dict[str, float]] = {}
+    for name, vs in groups.items():
+        n = len(vs)
+        supported = sum(1 for v in vs if v.verdict in SUPPORTING)
+        failing = sum(1 for v in vs if v.verdict in FAILING)
+        insufficient = sum(1 for v in vs if v.verdict is Verdict.INSUFFICIENT_EVIDENCE)
+        out[name] = {
+            "n": float(n),
+            "support_rate": _rate(supported, n),
+            "hallucination_lenient": _rate(failing, n),
+            "hallucination_strict": _rate(failing + insufficient, n),
+        }
+    return dict(sorted(out.items(), key=lambda kv: -kv[1]["n"]))
+
+
 def score(report_id: str, claims: list[Claim], sources: list[ResolvedSource],
           verdicts: list[ClaimVerdict], settings: Settings,
           corpus_size: int | None = None,
@@ -109,4 +135,8 @@ def score(report_id: str, claims: list[Claim], sources: list[ResolvedSource],
         evidence_level_counts=dict(collections.Counter(v.evidence_level.value for v in verdicts)),
         provenance_findings=check_provenance_claims(
             claims, sources, settings, corpus_size, extracted_size),
+        by_claim_type=_slice(claims, verdicts, lambda c: c.claim_type.value),
+        by_section=_slice(claims, verdicts, lambda c: c.section_id),
+        corpus_retrieved=corpus_size,
+        corpus_extracted=extracted_size,
     )

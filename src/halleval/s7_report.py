@@ -50,6 +50,24 @@ def render_markdown(sc: Scorecard, claims: list[Claim], verdicts: list[ClaimVerd
         f"| Contradiction rate | {_pct(sc.contradiction_rate)} | yes |", "",
     ]
 
+    if sc.by_claim_type:
+        L += ["## By claim type", "",
+              "The single most useful cut. Specific numeric claims and generic editorial",
+              "statements fail for different reasons and need different fixes.", "",
+              "| Claim type | n | Support rate | Hallucination |", "|---|---|---|---|"]
+        for name, m in sc.by_claim_type.items():
+            L.append(f"| {name} | {int(m['n'])} | {_pct(m['support_rate'])} | "
+                     f"{_pct(m['hallucination_lenient'])} – {_pct(m['hallucination_strict'])} |")
+        L += [""]
+
+    if sc.corpus_retrieved:
+        pct = sc.corpus_extracted / sc.corpus_retrieved
+        L += ["## Corpus coverage", "",
+              f"The agent retrieved **{sc.corpus_retrieved}** papers but populated extraction "
+              f"cells for only **{sc.corpus_extracted}** ({pct:.0%}) — exactly 30 per table, "
+              f"a cap that looks like a top-N truncation rather than a property of the papers.",
+              ""]
+
     if sc.category_counts:
         L += ["## Failures by category", "", "| ID | Category | Count |", "|---|---|---|"]
         L += [f"| {k} | {CATEGORY_NAMES.get(k, k)} | {v} |"

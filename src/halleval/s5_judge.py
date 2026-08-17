@@ -32,20 +32,38 @@ class ScreenOutput(BaseModel):
     rationale: str
 
 
-SCREEN_PROMPT = """Does this cited source plausibly address the topic of this claim?
+SCREEN_PROMPT = """You are detecting CITATION MISATTRIBUTION: a citation attached to a
+claim about a demonstrably different subject than the cited paper.
 
 Claim: {claim}
 Cited source title: {title}
 Cited source venue: {venue}
 
-Answer same_domain=false ONLY when the source is about a clearly different research
-area than the claim — for example a claim about cell-free DNA liquid biopsy cited to a
-paper about ultrasound imaging, or a claim about renal cell carcinoma genomics cited to
-a paper about breast cancer screening with CNNs.
+Answer same_domain=false ONLY when BOTH hold:
+  1. The claim names a SPECIFIC subject — a named modality, assay, biomarker, cancer
+     type, or technique (e.g. "cfDNA fragmentomics", "renal cell carcinoma",
+     "ultrasound elastography"); AND
+  2. The cited title is about a specific, DIFFERENT subject that could not report on
+     the claim's subject.
 
-Review papers, surveys, and methodological papers that plausibly cover the claim's area
-count as same_domain=true. Be conservative: only answer false when the mismatch is
-obvious from the title alone.
+TRUE MISATTRIBUTION (answer false):
+  claim "cfDNA fragmentomics assays for renal cell carcinoma detect early disease"
+  cited "Deep Neural Networks Improve Radiologists' Performance in Breast Cancer
+         Screening"  -> a breast-imaging CNN paper cannot report renal cfDNA results.
+
+NOT misattribution (answer true) — these are the common false positives:
+  - Generic or discussion-level claims with no specific subject, e.g. "multimodal
+    approaches increase data integration complexity", "cost-effectiveness informs
+    resource allocation", "attention mechanisms improve interpretability". A broad
+    claim can legitimately cite almost any paper in the field.
+  - Reviews, surveys, systematic reviews, and meta-analyses — they cover wide ground
+    and routinely support claims their title does not name.
+  - The claim is narrower than the title, or the title is generic.
+  - You are merely unsure whether the paper covers it. Uncertainty is NOT mismatch;
+    the entailment judge downstream handles that.
+
+Default to same_domain=true. Only answer false when you could name the specific clash
+out loud and be confident.
 
 Return JSON only."""
 
