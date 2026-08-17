@@ -1,0 +1,135 @@
+# halleval — Hallucination Evals for SciSpace Agent Report Writing
+
+A resumable, disk-cached pipeline that measures how often SciSpace Agent's Report
+Writing output states things its cited sources do not support — and reports the answer
+with the confidence each part of it actually deserves.
+
+**Start here:** [`docs/findings.md`](docs/findings.md) — the results and what I would
+and would not defend. Then [`docs/task2-production-readiness.md`](docs/task2-production-readiness.md)
+for the wider eval suite.
+
+---
+
+## Quickstart
+
+```bash
+cp .env.example .env                     # add your OPENAI_API_KEY
+python -m pytest tests/ -q               # 84 tests, no API key needed
+
+PYTHONPATH=src python3 -m halleval.cli run --report-id P01 --all
+open reports/scorecard_P01.md
+```
+
+Browse everything rendered, with a live pipeline-progress strip:
+
+```bash
+python3 tools/serve_spec.py              # → http://localhost:8765
+```
+
+---
+
+## What it measures
+
+Metrics follow the long-form factuality literature rather than a bespoke rubric —
+**FActScore** (atomic claim decomposition), **SAFE** (retrieval as verifier), and
+**ALCE** (citation precision/recall), so the numbers are comparable to published work.
+
+Findings are separated by how much they can be trusted:
+
+| No judge error (deterministic) | Judge-derived |
+|---|---|
+| Fabricated reference rate | Citation precision / recall (ALCE) |
+| Reference metadata error rate | Claim support rate |
+| Uncited assertion rate | Contradiction rate |
+| Provenance / corpus-coverage checks | Hallucination interval |
+
+The headline is reported as a **bounded interval**, never a point. The lower bound
+counts only claims the cited source actively fails to support; the upper bound also
+counts claims whose evidence was too thin to judge. The interval's *width* is a measure
+of evidence coverage, not model quality.
+
+---
+
+## Pipeline
+
+```
+data/00_prompts/      prompt_suite.yaml       versioned eval task set
+test_data/            report .md + agent artifacts (consolidated tables)
+      │
+ [S1] ingest          → 01_reports/     sections, sentences, [n] markers, bibliography
+ [S2] resolve_refs    → 02_sources/     Crossref + OpenAlex + arXiv, deterministic
+ [S2b] link_table                       bibliography ⋈ the agent's own paper tables
+ [S3] extract_claims  → 03_claims/      atomic claims, type, check-worthiness
+ [S4] gather_evidence → 04_evidence/    abstracts + evidence level
+ [S5] judge           → 05_verdicts/    entailment + taxonomy + verbatim quote
+ [S6] score           → 06_scores/      pure functions, no LLM
+ [S7] report          → reports/        scorecard + full per-claim audit trail
+```
+
+Every stage reads and writes JSON validated by Pydantic contracts, so any stage can be
+re-run alone. Every network and LLM response is cached content-addressed on disk — a
+re-run replays byte-identically without re-billing.
+
+---
+
+## Design decisions worth knowing
+
+**Per-stage models.** Extraction and screening use `gpt-5-mini`; judging uses `gpt-5`.
+Judge error is the main threat to the headline number, so the capability budget goes
+there and nowhere else. Configured in `config.yaml`; `EVAL_MODEL` overrides all stages.
+
+**The quote-grounding gate.** A judge returning `SUPPORTED` must supply a span copied
+verbatim from the evidence. If that span is not actually present, the verdict is
+programmatically rejected and downgraded. This is the main defence against a judge that
+simply agrees with confident prose.
+
+**`INSUFFICIENT_EVIDENCE` is never collapsed into `UNSUPPORTED`.** Absence of evidence
+is our limitation, not the agent's, and conflating them would inflate the rate.
+
+**Full-text fetching is off by default.** An audit found 8 of 10 successful fetches were
+PDF binary, JS redirect stubs, or page chrome. Judging claims against `%PDF-1.4` headers
+produced confident hallucination verdicts against nothing. Abstracts from the agent's
+own tables cover 50 of 51 references and are the correct evidence for faithfulness
+anyway. See `looks_binary` / `looks_like_page_chrome` in `s4_gather_evidence.py`.
+
+---
+
+## Adding a report
+
+1. Export the report from SciSpace as **Markdown** (PDF export is truncated and mangles
+   citation markers — see `docs/task2-production-readiness.md` §4).
+2. Drop it in `test_data/`, plus the agent-artifacts zip contents if available.
+3. Point the entry in `data/00_prompts/prompt_suite.yaml` at it.
+4. `PYTHONPATH=src python3 -m halleval.cli run --report-id P02 --all`
+
+`P02` and `P03` are already configured and will run unchanged once collected.
+
+---
+
+## Judge validation
+
+Not yet done — the significant gap, and stated as such in the findings.
+
+```bash
+PYTHONPATH=src python3 tools/make_gold_template.py P01 --n 40
+# label gold/gold_labels_TODO.jsonl by hand, save as gold/gold_labels.jsonl
+PYTHONPATH=src python3 -m halleval.cli validate --report-id P01
+```
+
+The sampler stratifies across verdict buckets so rare labels are represented, and writes
+the judge's own answers to a **separate** file — labelling anchored to the judge would
+make the resulting κ meaningless.
+
+---
+
+## Layout
+
+```
+src/halleval/        pipeline stages, clients, contracts
+tools/               concurrent stage runner, gold sampler, local doc server
+tests/               84 tests; real-artifact assertions pin measured ground truth
+docs/specs/          design spec
+docs/plans/          implementation plan
+docs/findings.md     results
+data/, reports/      generated artifacts (gitignored)
+```

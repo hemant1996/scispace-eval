@@ -20,8 +20,11 @@ DOCS = {
     "/plan": ROOT / "docs" / "plans" / "2026-08-17-hallucination-eval-pipeline.md",
     "/scorecard": ROOT / "reports" / "scorecard_P01.md",
     "/findings": ROOT / "docs" / "findings.md",
+    "/task2": ROOT / "docs" / "task2-production-readiness.md",
+    "/readme": ROOT / "README.md",
 }
-NAV = [("/", "Spec"), ("/plan", "Plan"), ("/scorecard", "Scorecard"), ("/findings", "Findings")]
+NAV = [("/findings", "Findings"), ("/task2", "Task 2"), ("/scorecard", "Scorecard"),
+       ("/", "Spec"), ("/plan", "Plan"), ("/readme", "README")]
 
 # Pipeline stages, shown as a live progress strip so the run is visible while it works.
 STAGES = [
